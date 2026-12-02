@@ -20,4 +20,8 @@ top_img: /assets/images/illustrations/arknights-1.webp
 ![](/assets/images/illustrations/arknights-13.webp)
 ![](/assets/images/illustrations/arknights-14.webp)
 ![](/assets/images/illustrations/arknights-15.webp)
+![](/assets/images/illustrations/arknights-16.webp)
+![](/assets/images/illustrations/arknights-17.webp)
+![](/assets/images/illustrations/arknights-18.webp)
+![](/assets/images/illustrations/arknights-19.webp)
 {% endgallery %}
