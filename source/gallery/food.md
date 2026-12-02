@@ -1,9 +1,10 @@
-foo---
+---
 title: 美食
 date: 2026-06-08 22:57:00
 comments: false
 top_img: /assets/images/illustrations/food-1.webp
 ---
+
 {% gallery %}
 ![](/assets/images/illustrations/food-1.webp)
 ![](/assets/images/illustrations/food-2.webp)
