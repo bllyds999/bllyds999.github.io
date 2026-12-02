@@ -15,17 +15,17 @@ comments: false
 {% galleryGroup '医院' '真的不想生病了。' '/gallery/hospital' '/assets/images/illustrations/hospital-1.webp' %}
 {% galleryGroup '学校' '学校回忆。' '/gallery/school' '/assets/images/illustrations/school-1.webp' %}
 {% galleryGroup '广州' '美好总是短暂的。' '/gallery/guangzhou' '/assets/images/illustrations/guangzhou-1.webp' %}
+{% galleryGroup '宠物龟' '龟龟图片。' '/gallery/turtle' '/assets/images/illustrations/turtle-1.webp' %}
+{% galleryGroup '华莱士' '我爱吃快餐。' '/gallery/wallace' '/assets/images/illustrations/wallace-1.webp' %}
 {% galleryGroup '中秋节' '是吃月饼的时候。' '/gallery/mid-autumn' '/assets/images/illustrations/mid-autumn-1.webp' %}
 {% galleryGroup '国庆节' '祖国重要的一天。' '/gallery/national-day' '/assets/images/illustrations/national-day-1.webp' %}
 {% galleryGroup '我的世界' '我的世界截图。' '/gallery/minecraft' '/assets/images/illustrations/minecraft-1.webp' %}
 {% galleryGroup '泰拉瑞亚' '泰拉瑞亚截图。' '/gallery/terraria' '/assets/images/illustrations/terraria-1.webp' %}
 {% galleryGroup '明日方舟' '明日方舟截图。' '/gallery/arknights' '/assets/images/illustrations/arknights-1.webp' %}
-{% galleryGroup '宠物龟' '龟龟图片。' '/gallery/turtle' '/assets/images/illustrations/turtle-1.webp' %}
-{% galleryGroup '华莱士' '我爱吃快餐。' '/gallery/wallace' '/assets/images/illustrations/wallace-1.webp' %}
 {% galleryGroup '评论系统' '评论系统截图。' '/gallery/comments' '/assets/images/illustrations/comments-1.webp' %}
-{% galleryGroup 'OpenClaw' 'OpenClaw 截图。' '/gallery/openclaw' '/assets/images/illustrations/openclaw-1.webp' %}
-{% galleryGroup 'AstrBot' 'AstrBot 截图。' '/gallery/astrbot' '/assets/images/illustrations/astrbot-1.webp' %}
 {% galleryGroup 'LUMEN' 'AI 皮肤创作工具。' '/gallery/lumen' '/assets/images/illustrations/lumen-1.webp' %}
+{% galleryGroup 'AstrBot' 'AstrBot 截图。' '/gallery/astrbot' '/assets/images/illustrations/astrbot-1.webp' %}
+{% galleryGroup 'OpenClaw' 'OpenClaw 截图。' '/gallery/openclaw' '/assets/images/illustrations/openclaw-1.webp' %}
 {% galleryGroup 'VulkanMod' '游戏优化模组。' '/gallery/vulkanmod' '/assets/images/illustrations/vulkanmod-1.webp' %}
 {% galleryGroup '杂项' '懒得分类了。' '/gallery/other' '/assets/images/illustrations/other-1.webp' %}
 </div>
