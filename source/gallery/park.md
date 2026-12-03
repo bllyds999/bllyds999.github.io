@@ -45,4 +45,5 @@ top_img: /assets/images/illustrations/park-1.webp
 ![](/assets/images/illustrations/park-37.webp)
 ![](/assets/images/illustrations/park-38.webp)
 ![](/assets/images/illustrations/park-39.webp)
+![](/assets/images/illustrations/park-40.webp)
 {% endgallery %}
