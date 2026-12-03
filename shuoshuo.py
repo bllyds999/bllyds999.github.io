@@ -125,8 +125,7 @@ def build_shuoshuo_yaml_entry(dt: datetime, raw_text: str, tags: list[str]) -> s
         content_block = f"  content: {text_stripped}"
     else:
         content_block = "  content: |-\n"
-        for line in lines:
-            content_block += f"    {line}\n"
+        content_block += "\n".join(f"    {line}" for line in lines)
 
     tag_lines = "  tags:\n"
     for t in tags:
