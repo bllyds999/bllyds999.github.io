@@ -8,6 +8,7 @@ AI 生成皮肤
 AI 编辑器
 AI 超分
 AI 防护
+API
 Apple Music
 AstrBot
 B 站
