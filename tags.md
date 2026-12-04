@@ -29,7 +29,7 @@ DNS 配置
 DeepSeek
 DeepSeek API
 Dotfiles
-Frontmatter
+Front-matter
 Giscus
 Git
 Git 历史

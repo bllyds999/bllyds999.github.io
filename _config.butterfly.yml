@@ -15,7 +15,7 @@ nav:
   display_title: true
   display_post_title: true
   # Whether to fix navigation bar
-  fixed: false
+  fixed: true
 
 menu:
   # Home: / || fas fa-home
@@ -176,17 +176,9 @@ subtitle:
   # 1 - hitokoto.cn
   # 2 - https://api.aa1.cn/doc/yiyan.html
   # 3 - jinrishici.com
-  source: false
+  source: 3
   # If you close the typewriter effect, the subtitle will only show the first line of sub
   sub:
-    - 他说，他什么都说过。
-    - 很高兴成为您了解世界的窗口。
-    - 专注摆烂 114514 年。
-    - 我爱养龟，你呢？
-    - 早上好，中国！
-    - 早上好，俄罗斯！
-    - 早上好，美国！
-    - 不要忘记你是来干什么的。
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
@@ -196,7 +188,7 @@ subtitle:
 # 5: Info displayed on the cover
 # 6: Masonry layout - Cover on top, info on the bottom
 # 7: Masonry layout - Info displayed on the cover
-index_layout: 3
+index_layout: 6
 
 # Display the article introduction on homepage
 # 1: description
@@ -352,7 +344,7 @@ aside:
     # Order of tags, random/name/length
     orderby: random
     # Sort of order. 1, asc for ascending; -1, desc for descending
-    order: 1
+    order: -1
     sort_order:
   card_archives:
     enable: true
@@ -409,7 +401,7 @@ readmode: true
 
 # Dark Mode
 darkmode:
-  enable: true
+  enable: false
   # Toggle Button to switch dark/light mode
   button: true
   # Switch dark/light mode automatically
@@ -788,22 +780,22 @@ site_verification:
 # Notice: color value must in double quotes like "#000" or may cause error!
 
 theme_color:
-  enable: false
-  main: "#2777ff"
-  paginator: "#2777ff"
-  button_hover: "#ffffff"
-  text_selection: "#2777ff"
-  link_color: "#2777ff"
-  meta_color: "#ffffff"
-  hr_color: "rgba(0, 0, 0, 0.36)"
-  code_foreground: "#ffffff"
-  code_background: "rgba(255, 255, 255, 0.05)"
-  toc_color: "#2777ff"
-  blockquote_padding_color: "#2777ff"
-  blockquote_background_color: "#303340"
-  scrollbar_color: "#2777ff"
-  meta_theme_color_light: "#ffffff"
-  meta_theme_color_dark: "#23252e"
+  enable: true
+  main: "#4A662D"
+  paginator: "#386664"
+  button_hover: "#B0D18B"
+  text_selection: "#CBEDA5"
+  link_color: "#4A662D"
+  meta_color: "#44483D"
+  hr_color: "#C4C8BA"
+  code_foreground: "#1A1C16"
+  code_background: "#EDEFE4"
+  toc_color: "#57624A"
+  blockquote_padding_color: "#4A662D"
+  blockquote_background_color: "#F3F5E9"
+  scrollbar_color: "#75796C"
+  meta_theme_color_light: "#F9FAEF"
+  meta_theme_color_dark: "#12140E"
 
 # The user interface setting of category and tag page
 # Choose: index - same as Homepage UI / default - same as archives UI
@@ -851,10 +843,10 @@ beautify:
 # Global font settings
 # Don't modify the following settings unless you know how they work
 font:
-  global_font_size: 1rem
-  code_font_size: 1rem
-  font_family: 'ZCOOLKuaiLe Regular, sans-serif'
-  code_font_family: 'JetBrainsMono Regular, monospace'
+  global_font_size: 0.9rem
+  code_font_size: 0.9rem
+  font_family: 'LXGW WenKai, sans-serif'
+  code_font_family: 'LXGW WenKai Mono, monospace'
 
 # Font settings for the site title and site subtitle
 blog_title_font:
@@ -1102,8 +1094,8 @@ css_prefix: true
 inject:
   head:
     # - <link rel="stylesheet" href="/xxx.css">
-    - <link rel="preload" href="/assets/fonts/ZCOOLKuaiLe-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    - <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    - <link rel="preload" href="/assets/fonts/LXGWWenKai-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    - <link rel="preload" href="/assets/fonts/LXGWWenKaiMono-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
     - <link rel="stylesheet" href="/assets/css/fonts.css">
     - <link rel="stylesheet" href="/assets/css/pagination.css">
     - <link rel="stylesheet" href="/assets/css/svg.css">

@@ -5,11 +5,11 @@ categories: 梁栋烨的教程小站
 cover: /assets/images/cover/hexo.webp
 tags:
   - Hexo
-  - Frontmatter
+  - Front-matter
   - 技术折腾
   - 个人网站
   - Hexo 教程
-description: "本文介绍了 Hexo 静态博客中 Frontmatter 的各项元数据字段及其作用，包括标题、日期、标签、分类、封面、更新日期、摘要、关键词、目录、评论和置顶等。通过 YML 格式的 Frontmatter，用户无需数据库即可管理文章信息，并控制文章在网站中的显示方式与排序。文章详细解释了每个字段的配置方法，例如封面使用 cover 关键字、置顶通过 sticky 设置数值等，旨在帮助读者快速掌握 Hexo 文章元数据的配置技巧，提升博客搭建效率。"
+description: "本文介绍了 Hexo 静态博客中 Front-matter 的各项元数据字段及其作用，包括标题、日期、标签、分类、封面、更新日期、摘要、关键词、目录、评论和置顶等。通过 YML 格式的 Front-matter，用户无需数据库即可管理文章信息，并控制文章在网站中的显示方式与排序。文章详细解释了每个字段的配置方法，例如封面使用 cover 关键字、置顶通过 sticky 设置数值等，旨在帮助读者快速掌握 Hexo 文章元数据的配置技巧，提升博客搭建效率。"
 ---
 
 ```markdown
@@ -26,7 +26,7 @@ cover: /assets/images/cover/sekai.webp # 文章封面
 你好，这是我的第一篇文章！
 ```
 
-因为静态博客网站没有数据库，所以 Hexo 使用 Frontmatter 来存储文章的元数据。Frontmatter 是文章的元数据，是 YML 格式，包括文章的标题、日期、标签、分类等。不同网站生成器的 Frontmatter 关键字不同，比如 Jekyll 的封面是 `image`，Hexo 的封面是 `cover`。
+因为静态博客网站没有数据库，所以 Hexo 使用 Front-matter 来存储文章的元数据。Front-matter 是文章的元数据，是 YML 格式，包括文章的标题、日期、标签、分类等。不同网站生成器的 Front-matter 关键字不同，比如 Jekyll 的封面是 `image`，Hexo 的封面是 `cover`。
 
 ## 标题
 
@@ -81,7 +81,7 @@ updated: 2026-04-05 12:00:00 # 更新日期
 ## 摘要
 
 ```yml
-description: 这是一篇关于 Frontmatter 的基础教程 # 文章摘要
+description: 这是一篇关于 Front-matter 的基础教程 # 文章摘要
 ```
 
 它会显示在文章列表和搜索引擎结果中，帮助读者快速了解文章内容。
@@ -91,7 +91,7 @@ description: 这是一篇关于 Frontmatter 的基础教程 # 文章摘要
 ```yml
 keywords:
   - Hexo
-  - Frontmatter
+  - Front-matter
   - 教程 # 文章关键词
 ```
 
