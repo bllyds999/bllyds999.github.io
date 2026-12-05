@@ -10,4 +10,9 @@ top_img: /assets/images/illustrations/supermarket-1.webp
 ![](/assets/images/illustrations/supermarket-2.webp)
 ![](/assets/images/illustrations/supermarket-3.webp)
 ![](/assets/images/illustrations/supermarket-4.webp)
+![](/assets/images/illustrations/supermarket-5.webp)
+![](/assets/images/illustrations/supermarket-6.webp)
+![](/assets/images/illustrations/supermarket-7.webp)
+![](/assets/images/illustrations/supermarket-8.webp)
+![](/assets/images/illustrations/supermarket-9.webp)
 {% endgallery %}
