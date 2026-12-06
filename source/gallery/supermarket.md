@@ -15,4 +15,7 @@ top_img: /assets/images/illustrations/supermarket-1.webp
 ![](/assets/images/illustrations/supermarket-7.webp)
 ![](/assets/images/illustrations/supermarket-8.webp)
 ![](/assets/images/illustrations/supermarket-9.webp)
+![](/assets/images/illustrations/supermarket-10.webp)
+![](/assets/images/illustrations/supermarket-11.webp)
+![](/assets/images/illustrations/supermarket-12.webp)
 {% endgallery %}
