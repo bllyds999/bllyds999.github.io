@@ -1,8 +1,8 @@
 ---
 title: 那段 MkDocs 折腾史
+date: 2026-04-24 16:32:12
 categories: 梁栋烨的纪实小站
 cover: /assets/images/cover/history.webp
-date: 2026-04-24 16:32:12
 tags:
   - 个人经历
   - 个人网站

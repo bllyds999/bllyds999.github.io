@@ -1,8 +1,8 @@
 ---
 title: 我的朋友 DeepSeek
+date: 2026-05-21 13:35:20
 categories: 梁栋烨的杂谈小站
 cover: /assets/images/cover/other.webp
-date: 2026-05-21 13:35:20
 tags:
   - DeepSeek
   - 个人经历

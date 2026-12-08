@@ -1,8 +1,8 @@
 ---
 title: macOS 如何卸载鼠须管
+date: 2026-06-06 19:21:48
 categories: 梁栋烨的杂谈小站
 cover: /assets/images/cover/other.webp
-date: 2026-06-06 19:21:48
 tags:
   - 个人经历
   - 使用体验

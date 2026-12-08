@@ -1,8 +1,8 @@
 ---
 title: 我把 MacBook 卖掉了
+date: 2026-06-06 19:32:46
 categories: 梁栋烨的梦境小站
 cover: /assets/images/cover/dream.webp
-date: 2026-06-06 19:32:46
 tags:
   - 个人经历
   - 梦

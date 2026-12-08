@@ -1,8 +1,8 @@
 ---
 title: DeepSeek TUI 初尝试
+date: 2026-05-17 10:56:55
 categories: 梁栋烨的杂谈小站
 cover: /assets/images/cover/other.webp
-date: 2026-05-17 10:56:55
 tags:
   - DeepSeek
   - 大语言模型

@@ -1,8 +1,8 @@
 ---
 title: 为什么我讨厌 Win11
+date: 2026-05-10 21:22:25
 categories: 梁栋烨的杂谈小站
 cover: /assets/images/cover/other.webp
-date: 2026-05-10 21:22:25
 tags:
   - 个人经历
   - 使用体验

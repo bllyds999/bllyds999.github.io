@@ -1,8 +1,8 @@
 ---
 title: 我为什么讨厌 Ubuntu
+date: 2026-05-20 18:58:58
 categories: 梁栋烨的杂谈小站
 cover: /assets/images/cover/other.webp
-date: 2026-05-20 18:58:58
 tags:
   - 个人经历
   - 技术折腾

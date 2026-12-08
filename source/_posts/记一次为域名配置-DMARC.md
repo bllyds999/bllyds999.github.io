@@ -1,8 +1,8 @@
 ---
 title: 记一次为域名配置 DMARC
+date: 2026-05-24 00:09:46
 categories: 梁栋烨的编程小站
 cover: /assets/images/cover/code.webp
-date: 2026-05-24 00:09:46
 tags:
   - Cloudflare
   - 邮箱提醒

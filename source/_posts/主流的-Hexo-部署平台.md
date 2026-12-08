@@ -1,8 +1,8 @@
 ---
 title: 主流的 Hexo 部署平台
+date: 2026-04-04 17:32:09
 categories: 梁栋烨的教程小站
 cover: /assets/images/cover/hexo.webp
-date: 2026-04-04 17:32:09
 tags:
   - Hexo 教程
   - 部署平台

@@ -1,8 +1,8 @@
 ---
 title: 记一次 Hexo 博客迁移
+date: 2026-04-18 11:46:35
 categories: 梁栋烨的杂谈小站
 cover: /assets/images/cover/other.webp
-date: 2026-04-18 11:46:35
 tags:
   - Hexo
   - 个人网站

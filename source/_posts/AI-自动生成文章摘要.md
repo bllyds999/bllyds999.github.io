@@ -1,9 +1,9 @@
 ---
 title: AI 自动生成文章摘要
-categories: 梁栋烨的编程小站
-cover: /assets/images/cover/code.webp
 date: 2026-05-14 09:44:40
 updated: 2026-10-18 01:33:49
+categories: 梁栋烨的编程小站
+cover: /assets/images/cover/code.webp
 tags:
   - AI 机器人
   - DeepSeek

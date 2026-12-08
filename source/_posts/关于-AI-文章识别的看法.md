@@ -1,8 +1,8 @@
 ---
 title: 关于 AI 文章识别的看法
+date: 2026-06-07 12:54:49
 categories: 梁栋烨的杂谈小站
 cover: /assets/images/cover/other.webp
-date: 2026-06-07 12:54:49
 tags:
   - AI 检测
   - 文章识别
