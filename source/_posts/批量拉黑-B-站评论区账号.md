@@ -1,6 +1,7 @@
 ---
 title: 批量拉黑 B 站评论区账号
 date: 2026-07-01 11:56:46
+updated: 2026-12-09 12:16:15
 categories: 梁栋烨的编程小站
 cover: /assets/images/cover/code.webp
 tags:
@@ -518,14 +519,13 @@ async def _accept_dialog(dialog):
 
 if __name__ == "__main__":
   asyncio.run(main())
-
 ````
 
 说起来简单，但实际写这个脚本的时候遇到了不少麻烦。首先，B 站的评论组件使用了嵌套的 Shadow DOM，里面包着 `bili-comment-menu`，常规的 DOM 选择器根本拿不到里面的按钮。其次，B 站的“更多”按钮默认是隐藏的，它通过一个 CSS 变量控制显隐，只有鼠标悬停在评论上才会出现。Playwright 的可见性检查在这种元素上会直接超时。我的解决方案是全部在 JavaScript 层面操作：用 `element.evaluate()` 强制覆盖 CSS 样式让按钮可见，再用 `dispatchEvent` 模拟点击事件——即使元素是 `display:none` 也能正常工作。
 
 另外，每次拉黑一个人之后 B 站会自动刷新评论区，脚本需要实时重新扫描，并且按 UID 去重，避免重复拉黑同一个人。如果你想自己试试这个工具，部署流程并不复杂，但需要一点命令行基础。首先把项目克隆到本地，然后创建 Python 虚拟环境并激活——我推荐用虚拟环境，这样所有依赖都装在项目目录里，不会污染系统。接着安装依赖：
 
-```
+```zsh
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/playwright install chromium
@@ -533,7 +533,7 @@ python3 -m venv .venv
 
 下载 Playwright 所需的 Chromium 浏览器近 200MB，如果网络好的话不需要等待多久。最关键的一步是配置 Cookie：打开 B 站网页，按 F12 打开开发者工具，复制所有 Cookie（这一步在网络上很多人写教程，可自行向 AI 提问该步骤，或者在搜索引擎搜索“如何提取页面 Cookie”），粘贴到 `main.py` 里 COOKIE_RAW 的三引号中间。这个 Cookie 包含了你的登录状态，非常重要，千万不要提交到 Git 或者分享给任何人，最后在 `main.py` 里填上你要处理的视频链接。一切配置好之后，在终端里激活虚拟环境，运行这段命令就行了：
 
-```
+```zsh
 .venv/bin/python main.py
 ```
 

@@ -1,6 +1,7 @@
 ---
 title: 合理裁剪 LXGW 字体
 date: 2026-12-05 22:47:25
+updated: 2026-12-09 12:15:26
 categories: 梁栋烨的编程小站
 cover: /assets/images/cover/code.webp
 tags:
@@ -71,7 +72,6 @@ def main() -> None:
 
 if __name__ == "__main__":
   main()
-
 ```
 
 用到的依赖只有 `fonttools` 和 `brotli`，其中代码段的 `ROOT` 开始那部分是路径。您要是不懂这个的话可以让 AI 讲给你，告诉你该怎么改这段代码适配自己的情况。ZCOOL 字体是开源的，但不覆盖部分繁体字，下载的文件来自 GitHub 上 `googlefonts/zcool-kuaile` 仓库的 `/fonts/ttf/ZCOOLKuaiLe-Regular.ttf` 路径。这篇内容涉及到的专业知识比较浅，因为我也才刚接触这些。代码都是 AI 写的，希望这经历能帮到你。
