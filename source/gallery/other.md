@@ -29,4 +29,5 @@ top_img: /assets/images/illustrations/other-1.webp
 ![](/assets/images/illustrations/other-21.webp)
 ![](/assets/images/illustrations/other-22.webp)
 ![](/assets/images/illustrations/other-23.webp)
+![](/assets/images/illustrations/other-24.webp)
 {% endgallery %}
