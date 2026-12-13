@@ -98,6 +98,21 @@ def save_tags_diff(tags_file, new_tags, existing_tags):
     print("No new tags to add to essay-tags.md")
 
 
+def git_publish(repo_dir):
+  commit_msg = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  commands = [
+      ["git", "add", "."],
+      ["git", "commit", "-m", commit_msg],
+      ["git", "push"],
+  ]
+  for cmd in commands:
+    result = subprocess.run(cmd, cwd=repo_dir)
+    if result.returncode != 0:
+      print("Git command failed: {}".format(" ".join(cmd)))
+      return False
+  return True
+
+
 def edit_in_vim(initial_text: str = "") -> str | None:
   editor = os.environ.get("VISUAL") or os.environ.get("EDITOR") or "vim"
   with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8", delete=False, dir="/tmp", suffix=".txt") as f:
@@ -177,6 +192,9 @@ def main():
 
   refreshed_existing = load_existing_tags(tags_file)
   save_tags_diff(tags_file, tags, refreshed_existing)
+
+  print("Committing and pushing changes")
+  git_publish(script_dir)
 
 
 if __name__ == "__main__":
