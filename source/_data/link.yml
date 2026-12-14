@@ -297,6 +297,10 @@
       link: https://xiaofeishu-boke.netlify.app/
       avatar: /assets/images/friend.svg
       descr: 曾是本博客早期友链！
+    - name: 贝拉
+      link: https://www.bellard.org/
+      avatar: /assets/images/friend.svg
+      descr: 他是很厉害的程序员！
 
 - class_name: 实用工具
   class_desc: 我分享的实用工具！
