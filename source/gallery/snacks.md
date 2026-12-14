@@ -15,4 +15,5 @@ top_img: /assets/images/illustrations/snacks-1.webp
 ![](/assets/images/illustrations/snacks-7.webp)
 ![](/assets/images/illustrations/snacks-8.webp)
 ![](/assets/images/illustrations/snacks-9.webp)
+![](/assets/images/illustrations/snacks-10.webp)
 {% endgallery %}
