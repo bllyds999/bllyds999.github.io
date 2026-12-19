@@ -1,3 +1,3 @@
-python3 auto-categories.py $1
-python3 auto-tags.py $1
-python3 auto-description.py $1
+perl auto-categories.pl "$1"
+perl auto-tags.pl "$1"
+perl auto-description.pl "$1"
