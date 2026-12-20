@@ -34,4 +34,5 @@ top_img: /assets/images/illustrations/turtle-1.webp
 ![](/assets/images/illustrations/turtle-26.webp)
 ![](/assets/images/illustrations/turtle-27.webp)
 ![](/assets/images/illustrations/turtle-28.webp)
+![](/assets/images/illustrations/turtle-29.webp)
 {% endgallery %}
