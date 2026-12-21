@@ -35,4 +35,5 @@ top_img: /assets/images/illustrations/food-1.webp
 ![](/assets/images/illustrations/food-27.webp)
 ![](/assets/images/illustrations/food-28.webp)
 ![](/assets/images/illustrations/food-29.webp)
+![](/assets/images/illustrations/food-30.webp)
 {% endgallery %}
