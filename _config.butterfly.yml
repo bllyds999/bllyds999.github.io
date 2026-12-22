@@ -298,7 +298,7 @@ aside:
   button: true
   mobile: false
   # Position: left / right
-  position: left
+  position: right
   display:
     archive: true
     tag: true
@@ -351,11 +351,11 @@ aside:
     # Type: monthly / yearly
     type: monthly
     # Eg: YYYY年MM月
-    format: YYYY 年 M 月
+    format: YYYY 年 MM 月
     # Sort of order. 1, asc for ascending; -1, desc for descending
-    order: -1
+    order: 1
     # If set 0 will show all
-    limit: 8
+    limit: 0
     sort_order:
   card_post_series:
     enable: true
@@ -865,7 +865,7 @@ hr_icon:
 activate_power_mode:
   enable: true
   colorful: true
-  shake: false
+  shake: true
   mobile: false
 
 # Background effects
@@ -891,9 +891,9 @@ canvas_fluttering_ribbon:
 # canvas_nest
 # https://github.com/hustcc/canvas-nest.js
 canvas_nest:
-  enable: false
+  enable: true
   # Color of lines, default: '0,0,0'; RGB values: (R,G,B).(note: use ',' to separate.)
-  color: "155,212,160"
+  color: "#4A662D"
   # The opacity of line (0~1)
   opacity: 0.7
   # The z-index property of the background
@@ -904,7 +904,7 @@ canvas_nest:
 
 # Mouse click effects: fireworks
 fireworks:
-  enable: false
+  enable: true
   zIndex: 9999
   mobile: false
 
@@ -915,7 +915,7 @@ click_heart:
 
 # Mouse click effects: words
 clickShowText:
-  enable: true
+  enable: false
   text:
     # - I
     # - LOVE
@@ -1036,7 +1036,7 @@ snackbar:
   enable: true
   position: bottom-right
   # The background color of Toast Notification in light mode and dark mode
-  bg_light: '#49b1f5'
+  bg_light: '#4A662D'
   bg_dark: '#1f1f1f'
 
 # Instant.page
@@ -1101,7 +1101,6 @@ inject:
     - <link rel="stylesheet" href="/assets/css/svg.css">
     - <link rel="stylesheet" href="/assets/css/comments.css">
     - <link rel="stylesheet" href="/assets/css/snackbar.css">
-    - <link rel="stylesheet" href="/assets/css/paragraph.css">
     - <link rel="stylesheet" href="/assets/css/proportion.css">
   bottom:
     # - <script src="xxxx"></script>
