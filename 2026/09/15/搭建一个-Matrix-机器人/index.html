@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>搭建一个 Matrix 机器人 | 他说</title><meta name="author" content="梁栋烨"><meta name="copyright" content="梁栋烨"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本文介绍了使用 Python 语言和 matrix-nio 库来构建和部署 Matrix 机器人，以实现服务器日志汇报和 AI 聊天回复功能。文章首先指出，传统的 Matrix 桥接配置过程复杂且缺乏教程，因此作者提供了一种更简单、更可靠的解决方案：利用 matrix-nio 这个专门用于 Matrix 账户控制的 Python 库来创建机器人。文章详细展示了两个核心的机器人脚本。第一个脚本是一个">
+<meta property="og:type" content="article">
+<meta property="og:title" content="搭建一个 Matrix 机器人">
+<meta property="og:url" content="https://090909.top/2026/09/15/%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AA-Matrix-%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html">
+<meta property="og:site_name" content="他说">
+<meta property="og:description" content="本文介绍了使用 Python 语言和 matrix-nio 库来构建和部署 Matrix 机器人，以实现服务器日志汇报和 AI 聊天回复功能。文章首先指出，传统的 Matrix 桥接配置过程复杂且缺乏教程，因此作者提供了一种更简单、更可靠的解决方案：利用 matrix-nio 这个专门用于 Matrix 账户控制的 Python 库来创建机器人。文章详细展示了两个核心的机器人脚本。第一个脚本是一个">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://090909.top/assets/images/cover/code.webp">
+<meta property="article:published_time" content="2026-09-15T14:32:48.000Z">
+<meta property="article:modified_time" content="2026-12-08T13:52:23.000Z">
+<meta property="article:author" content="梁栋烨">
+<meta property="article:tag" content="AI 机器人">
+<meta property="article:tag" content="Python 脚本">
+<meta property="article:tag" content="大语言模型">
+<meta property="article:tag" content="技术折腾">
+<meta property="article:tag" content="服务器">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://090909.top/assets/images/cover/code.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "搭建一个 Matrix 机器人",
+  "url": "https://090909.top/2026/09/15/%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AA-Matrix-%E6%9C%BA%E5%99%A8%E4%BA%BA/",
+  "image": "https://090909.top/assets/images/cover/code.webp",
+  "datePublished": "2026-09-15T14:32:48.000Z",
+  "dateModified": "2026-12-08T13:52:23.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "梁栋烨",
+      "url": "https://090909.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/assets/images/logo.ico"><link rel="canonical" href="https://090909.top/2026/09/15/%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AA-Matrix-%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="manifest" href="/assets/pwa/manifest.json"/><link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo.ico"/><link rel="mask-icon" href="/assets/images/logo.ico" color="#5bbad5"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '搭建一个 Matrix 机器人',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/pagination.css"><link rel="stylesheet" href="/assets/css/svg.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="他说" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/assets/images/cover/code.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">他说</span></a><a class="nav-page-title" href="/"><span class="site-name">搭建一个 Matrix 机器人</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">搭建一个 Matrix 机器人<a class="post-edit-link" href="trae-cn://file/Users/liangdongye/Documents/bllyds999.github.io/source/_posts/搭建一个-Matrix-机器人.md" title="编辑" target="_blank"><i class="fas fa-pencil-alt"></i></a></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-09-15T14:32:48.000Z" title="发表于 2026-09-15 22:32:48">2026-09-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-08T13:52:23.000Z" title="更新于 2026-12-08 21:52:23">2026-12-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E7%BC%96%E7%A8%8B%E5%B0%8F%E7%AB%99/">梁栋烨的编程小站</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2.3k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>8分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;该文章距今发布已过&quot;,&quot;messageNext&quot;:&quot;天，内容可能已不再适用！&quot;,&quot;postUpdate&quot;:&quot;2026-12-08 21:52:23&quot;}" hidden></div><p>今天发第二篇文章真的是太迟了，凌晨的时候起来写了第一篇文章，等到今天中午的时候，又刚好不小心把它发了出去。原本计划两篇文章一起发出去的，结果现在是先发出去了一篇，这一篇又最后发出去。最近不是在折腾 Matrix 吗？今天早上突然想给自己折腾一个 Matrix 机器人，用来汇报服务器日志以及聊天娱乐……毕竟你们都知道的，在 QQ 和微信上都有一些聊天机器人嘛，但 Matrix 是开源的，方便操控账号。起床的时候问豆包有没有什么折腾方式，不需要去修改 <code>homeserver.yaml</code> 的。豆师傅也是非常老实啊，陪我折腾了半个小时的桥接，最后嘛也是无东西带回来，两手空诶。</p>
+<p>我发现桥接这玩意网上几乎找不到教程，只有零星几个外国人的网站写了如何配置桥接。并且桥接的情况相当复杂，虽然能够以正则的方式操控一些账号和生成机器人账号，但生成的机器人账号对 Webhook Token 又十分严格。这导致我几乎是浪费了早晨四个小时，来折腾这种莫名其妙的东西……不过没有关系，现在总算找到了一种比 Webhook 听起来复杂，但实际做起来相当简单的机器人制作方式，那就是使用 <code>matrix-nio</code> 操作客户端。这是一个还在维护的、专门用于 Matrix 控制账号的库，可以拿来创建一个 Matrix 机器人。值得一提的是，这是一个 Python 库，你可以这样去安装它：</p>
+<figure class="highlight zsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">python3 <span class="attr">-m</span> venv .venv</span><br><span class="line">.venv/bin/pip install matrix-nio</span><br></pre></td></tr></table></figure>
+
+<p>过程中会下载一些 Async 库，所以也不需要去好奇后面的代码哪来的 Async 字段，其实这里面依赖项就有的。不需要再加上别的指令参数了，这个 <code>matrix-nio</code> 包含了所有它自己需要的依赖，所以非常地简单。因为这玩意本身就没有什么教程，并且官方示例都是给一个模板给你参考去写，所以我这边还是贴上代码和代码解释，顺便再给大家做一个小项目示范一下好了。你可以直接复制它进行修改，放在本地中去使用。首先是用于发消息的机器人，它可以用来发布你的服务器日志。需要你先在 Matrix 上创建一个账号，然后在任何一个 Matrix 客户端上创建公群组，获得这个群组的 ID：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 不能省略代码中的 async 和 await，Matrix 是异步操作，这里需要异步的同时代码继续</span></span><br><span class="line"><span class="keyword">import</span> asyncio, subprocess, datetime</span><br><span class="line"><span class="keyword">from</span> nio <span class="keyword">import</span> AsyncClient, RoomMessageText, responses</span><br><span class="line"></span><br><span class="line"><span class="comment"># 基础参数，matrix_user 是用户完整 ID，matrix_password 是密码，matrix_server 是 Matrix 服务器地址，room_id 是房间的 ID</span></span><br><span class="line">matrix_user = <span class="string">&quot;@username:matrix.exmaple.com&quot;</span></span><br><span class="line">matrix_password = <span class="string">&quot;password&quot;</span></span><br><span class="line">matrix_server = <span class="string">&quot;https://matrix.exmaple.com&quot;</span></span><br><span class="line">room_id = <span class="string">&quot;!wqCGcePkjtUuQboKgH:raspberrypi.tail00e4c5.ts.net&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">  client = AsyncClient(matrix_server, matrix_user)</span><br><span class="line">  <span class="keyword">await</span> client.<span class="title function_ invoke__">login</span>(matrix_password)</span><br><span class="line">  </span><br><span class="line">  <span class="comment"># 尝试去更新系统，或者去做些什么别的事情，这里的 subprocess.run 的意义是运行命令并返回成功值，为防止出现特殊意外失败，这里使用了 try 去强制 response=1</span></span><br><span class="line">  <span class="keyword">try</span>:</span><br><span class="line">    result = subprocess.<span class="title function_ invoke__">run</span>(</span><br><span class="line">      [<span class="string">&quot;bash&quot;</span>, <span class="string">&quot;-c&quot;</span>, <span class="string">&quot;DEBIAN_FRONTEND=noninteractive apt update -y &amp;&amp; DEBIAN_FRONTEND=noninteractive apt upgrade -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold&quot;</span>],</span><br><span class="line">      capture_output=<span class="literal">True</span></span><br><span class="line">    )</span><br><span class="line">    response = result.<span class="property">returncode</span></span><br><span class="line">  <span class="keyword">except</span> Exception <span class="keyword">as</span> e:</span><br><span class="line">    response = <span class="number">1</span></span><br><span class="line">  date = datetime.<span class="property">datetime</span>.<span class="title function_ invoke__">now</span>().<span class="title function_ invoke__">strftime</span>(<span class="string">&quot;%Y-%m-%d %H:%M:%S&quot;</span>)</span><br><span class="line">  <span class="keyword">if</span> response == <span class="number">0</span>:</span><br><span class="line">    logs = <span class="string">f&quot;<span class="subst">&#123;date&#125;</span> 批次任务系统更新成功&quot;</span></span><br><span class="line">  <span class="keyword">else</span>:</span><br><span class="line">    logs = <span class="string">f&quot;<span class="subst">&#123;date&#125;</span> 批次任务系统更新失败&quot;</span></span><br><span class="line"></span><br><span class="line">  <span class="comment"># 算法开始，机器人进入房间后，向房间发送结果；不需要担心 join 的问题，放在这里没有什么关系</span></span><br><span class="line">  <span class="keyword">await</span> client.<span class="title function_ invoke__">join</span>(room_id)</span><br><span class="line">  <span class="keyword">await</span> client.<span class="title function_ invoke__">room_send</span>(</span><br><span class="line">    room_id=room_id,</span><br><span class="line">    message_type=<span class="string">&quot;m.room.message&quot;</span>,</span><br><span class="line">    content=&#123;<span class="string">&quot;msgtype&quot;</span>: <span class="string">&quot;m.text&quot;</span>, <span class="string">&quot;body&quot;</span>: <span class="string">f&quot;<span class="subst">&#123;logs&#125;</span>&quot;</span>&#125;</span><br><span class="line">  )</span><br><span class="line">  <span class="keyword">await</span> client.<span class="title function_ invoke__">close</span>()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 最后异步运行 main</span></span><br><span class="line">asyncio.<span class="title function_ invoke__">run</span>(main())</span><br></pre></td></tr></table></figure>
+
+<p>如果你使用的是一个 Linux 服务器，那你可以把它写进你的环境里测试一下。每次这个脚本被运行的时候，都会返回结果并发送到 Matrix 房间里。适合放在议会房间里面聊技术的过程中，等待云端代码被执行。或者说你也可以那它去接收文件，或者是做一些订阅操作专门爬取博客文章，以聊天的形式把文章链接发给你。唯一的缺点就是它不能接收消息，只是单向地在群里广播，因此下面展示了一个可以接受消息并回复的脚本代码。就像上文一样的，你可以复制它到你的环境里面测试，只需要修改几处关键的变量。如果你需要算法的话，可以修改里面函数的算法。我会为这些代码都带上注释：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 这里需要用到爬虫功能，比如向 AI 发送请求，所以需要用到 aiohttp 异步处理，如果你不需要爬虫的话可以去掉</span></span><br><span class="line"><span class="keyword">import</span> asyncio, os, aiohttp</span><br><span class="line"><span class="keyword">from</span> nio <span class="keyword">import</span> AsyncClient, RoomMessageText</span><br><span class="line"></span><br><span class="line"><span class="comment"># 基础参数，matrix_user 是用户完整 ID，matrix_password 是密码，matrix_server 是 Matrix 服务器地址，room_id 是房间的 ID</span></span><br><span class="line">matrix_user = <span class="string">&quot;@username:matrix.exmaple.com&quot;</span></span><br><span class="line">matrix_password = <span class="string">&quot;password&quot;</span></span><br><span class="line">matrix_server = <span class="string">&quot;https://matrix.exmaple.com&quot;</span></span><br><span class="line">room_id = <span class="string">&quot;!wqCGcePkjtUuQboKgH:raspberrypi.tail00e4c5.ts.net&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 定义了一个名为 ai_chat 的处理器，参数必须得是两位，一位代表房间号，另一位代表行为</span></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">ai_chat</span>(<span class="params">room, event</span>):</span><br><span class="line"></span><br><span class="line">  <span class="comment"># 判断聊天请求是否是处理器自己的，如果是则不循环触发，防止刷屏</span></span><br><span class="line">  <span class="keyword">if</span> event.<span class="property">sender</span> == client.<span class="property">user_id</span>:</span><br><span class="line">    <span class="keyword">return</span></span><br><span class="line"></span><br><span class="line">  <span class="comment"># event.body 是你发送的值，如果你想要做成特定功能的机器人，这一段可以换成判断文本的算法，如果语句最前面的字符是 ! 才回复</span></span><br><span class="line">  payload = &#123;</span><br><span class="line">    <span class="string">&quot;model&quot;</span>: <span class="string">&quot;deepseek-flash&quot;</span>,</span><br><span class="line">    <span class="string">&quot;messages&quot;</span>: [</span><br><span class="line">      &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;system&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;请不要在回复中使用任何 Markdown 格式的文本&quot;</span>&#125;,</span><br><span class="line">      &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>, <span class="string">&quot;content&quot;</span>: event.<span class="property">body</span>&#125;</span><br><span class="line">    ]</span><br><span class="line">  &#125;</span><br><span class="line">  headers = &#123;</span><br><span class="line">    <span class="string">&quot;Authorization&quot;</span>: <span class="string">f&quot;Bearer <span class="subst">&#123;key&#125;</span>&quot;</span>,</span><br><span class="line">    <span class="string">&quot;Content-Type&quot;</span>: <span class="string">&quot;application/json&quot;</span></span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="comment"># 异步获取了一个 AI 的返回 JSON</span></span><br><span class="line">  <span class="keyword">async</span> <span class="keyword">with</span> session.<span class="title function_ invoke__">post</span>(api, json=payload, headers=headers) <span class="keyword">as</span> resp:</span><br><span class="line">    data = <span class="keyword">await</span> resp.<span class="title function_ invoke__">json</span>()</span><br><span class="line"></span><br><span class="line">  <span class="comment"># 这里处理聊天的地方，只需要修改 body 对应的值为你想要的文本即可</span></span><br><span class="line">  <span class="keyword">await</span> client.<span class="title function_ invoke__">room_send</span>(</span><br><span class="line">    room_id=room.<span class="property">room_id</span>,</span><br><span class="line">    message_type=<span class="string">&quot;m.room.message&quot;</span>,</span><br><span class="line">    content=&#123;<span class="string">&quot;msgtype&quot;</span>: <span class="string">&quot;m.text&quot;</span>, <span class="string">&quot;body&quot;</span>: data[<span class="string">&quot;choices&quot;</span>][<span class="number">0</span>][<span class="string">&quot;message&quot;</span>][<span class="string">&quot;content&quot;</span>]&#125;</span><br><span class="line">  )</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">  <span class="comment"># 这里需要一个 API_KEY 环境变量，一个 API_URL 环境变量，别写进脚本项目里</span></span><br><span class="line">  <span class="keyword">global</span> client, key, api, session</span><br><span class="line">  key = os.<span class="property">enviro</span>n[<span class="string">&quot;API_KEY&quot;</span>]</span><br><span class="line">  api = os.<span class="property">enviro</span>n[<span class="string">&quot;API_URL&quot;</span>]</span><br><span class="line">  session = aiohttp.<span class="title function_ invoke__">ClientSession</span>()</span><br><span class="line">  client = AsyncClient(matrix_server, matrix_user)</span><br><span class="line">  <span class="keyword">try</span>:</span><br><span class="line">    <span class="keyword">await</span> client.<span class="title function_ invoke__">login</span>(matrix_password)</span><br><span class="line">    <span class="keyword">await</span> client.<span class="title function_ invoke__">join</span>(room_id)</span><br><span class="line">    client.<span class="title function_ invoke__">add_event_callback</span>(ai_chat, RoomMessageText)</span><br><span class="line">    <span class="comment"># 这里代表长轮询超时，不是真的运行 30 秒后退出</span></span><br><span class="line">    <span class="keyword">await</span> client.<span class="title function_ invoke__">sync_forever</span>(timeout=<span class="number">30000</span>)</span><br><span class="line">  <span class="keyword">finally</span>:</span><br><span class="line">    <span class="keyword">await</span> session.<span class="title function_ invoke__">close</span>()</span><br><span class="line">    <span class="keyword">await</span> client.<span class="title function_ invoke__">close</span>()</span><br><span class="line"></span><br><span class="line">asyncio.<span class="title function_ invoke__">run</span>(main())</span><br></pre></td></tr></table></figure>
+
+<p>接下来我们还需要一个 Docker 容器，它和前面的 Cron 日志助手不一样，这个需要在后台持续地运行项目。一般来说不推荐直接食用脚本后台拉起一个进程，因为太脏了，很多东西混在一起。正所谓专业的事情交给专业的工具去做，你只需要把这件事交给 Docker 处理就好了。Docker 在处理后台进程和隔离性这方面，算是相当专业的，因此我建议 Linux 使用者多少试一下这个软件。你可以在 Docker 容器里提前规定环境是什么样子的、变量是什么样子的。比如这里我就规定要拉取一个 3.11 环境，因为和我主机的环境隔离，所以调用的是容器里的 Python，我还在里面写入了环境变量：</p>
+<figure class="highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 使用云端或本地名为 python 镜像的 3.11 版本，如果不规定则默认使用最新版</span></span><br><span class="line"><span class="comment"># Dockerfile 只需要记 FROM、COPY、RUN、CMD、ENV 这几个关键的就行了</span></span><br><span class="line"><span class="keyword">FROM</span> python:<span class="number">3.11</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 拷贝脚本名称到容器里，并安装我们需要的 matrix-nio 库，RUN 后面跟的是 Shell 指令</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> ai-chat.py .</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> pip install <span class="attr">--no-cache-dir</span> matrix-nio</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 规定一个 Shell 环境变量，对应了前面 Python 脚本中想要获取的环境变量名称，敏感内容别写进项目里</span></span><br><span class="line"><span class="keyword">ENV</span> API_URL=<span class="string">&quot;https://api.deepseek.com/v1/chat/completions&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 规定容器启动后需要执行什么命令，这里是持续执行 ai-chat.py 这个 Python 脚本</span></span><br><span class="line"><span class="keyword">CMD</span><span class="language-bash"> [<span class="string">&quot;python3&quot;</span>, <span class="string">&quot;ai-chat.py&quot;</span>]</span></span><br></pre></td></tr></table></figure>
+
+<p>因为这份 Dockerfile 缺少 <code>API_KEY </code>环境变量，我们需要一个 <code>.env</code> 去新增容器 Shell 环境变量（记得写进 <code>.gitignore</code>）：</p>
+<figure class="highlight zsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">API_KEY=sk-xxx</span><br></pre></td></tr></table></figure>
+
+<p>恭喜你，你能走到这一步大部分基础的都懂了。最后，为这个脚本生成 Docker 镜像，再启动 Docker 容器即可：</p>
+<figure class="highlight zsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># -t 后面跟着的是镜像名称，. 代表在当前目录寻找 Dockerfile 文件</span></span><br><span class="line">docker build <span class="attr">-t</span> ai-chat .</span><br><span class="line"></span><br><span class="line"><span class="comment"># 启动这个容器即可，末尾必须要是镜像名</span></span><br><span class="line">docker run <span class="attr">-d</span> <span class="attr">--env-file</span> .<span class="built_in">env</span> ai-chat</span><br></pre></td></tr></table></figure></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://090909.top">梁栋烨</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://090909.top/2026/09/15/%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AA-Matrix-%E6%9C%BA%E5%99%A8%E4%BA%BA/">https://090909.top/2026/09/15/%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AA-Matrix-%E6%9C%BA%E5%99%A8%E4%BA%BA/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://090909.top" target="_blank">他说</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%8A%80%E6%9C%AF%E6%8A%98%E8%85%BE/">技术折腾</a><a class="post-meta__tags" href="/tags/Python-%E8%84%9A%E6%9C%AC/">Python 脚本</a><a class="post-meta__tags" href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">大语言模型</a><a class="post-meta__tags" href="/tags/AI-%E6%9C%BA%E5%99%A8%E4%BA%BA/">AI 机器人</a><a class="post-meta__tags" href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/">服务器</a></div><div class="post-share"><div class="social-share" data-image="/assets/images/cover/code.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/09/15/%E5%A4%8D%E5%88%B6%E4%BA%BA%E7%9A%84%E8%87%AA%E6%88%91%E6%84%8F%E8%AF%86/" title="复制人的自我意识"><img class="cover" src="/assets/images/cover/dream.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">复制人的自我意识</div></div><div class="info-2"><div class="info-item-1">本文描述了一个人在日常生活中偶然接触到一项高度复杂的社会实验：利用先进技术为植物人家属制造虚拟复制人来缓解情感困境的事件。故事的核心围绕一个“复制女孩”展开，她并非传统意义上的 AI 角色，而是通过粗略外置扫描和反复内切片技术，实现了对一个真实女孩大脑的虚拟意识同步。最初，这对父母将这个虚拟大脑视为真实的女儿，日常互动也围绕着这个“虚拟女孩”展开。然而，这个虚拟系统存在一个程序漏洞，就像是她进入了一个“胡同”的梦境。在这个虚拟环境中，她看到了不该看的内容，这激活了她内心深处被父母管教的负面记忆。受此影响，虚拟女孩开始在网络上发布垃圾信息，表现出一种“冤魂”般的哭诉状态。这引发了社会关注，一些网友开始进行“开盒”和辱骂，并约战她。但事件的荒谬之处在于，这些网友发现，她根本是一个躺在医院理疗室的真实植物人。虚拟女孩对这些网络攻击毫无认知，她认为这些人根本不敢跟她打架。这种现实与虚拟的错位，导致了全社会对她的关注产生了巨大的偏差。随着时间推移，女孩的躯体状态出现变化，她短暂地清醒过来，并讲述了自己“被遗落进胡同”的经历。最终，她挣脱了梦境的“牢笼”，回到了现实。在故事的结尾，当女孩最终带着意识地醒来，并在被推着离开医院时，被虚拟女孩恰好看到了自己真身的影像。这一瞬间的认知，让虚拟意识到自己曾是“小丑”，从而彻底停止了她在网络上的混乱行为，完成了从虚拟到现实的认知转变。</div></div></div></a><a class="pagination-related" href="/2026/09/20/%E8%80%81%E7%85%A7%E7%89%87%E8%B6%A3%E4%BA%8B/" title="老照片趣事"><img class="cover" src="/assets/images/cover/history.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">老照片趣事</div></div><div class="info-2"><div class="info-item-1">本文描述了叙述者对童年时期一台功能机所承载的数字记忆的追溯过程，以及随之而来的数据抢救尝试。叙述者回忆起母亲拥有的那台非诺基亚的旧功能机，它不仅是通讯工具，更是家庭生活的一个独特片段，其中内置了卓依婷的音乐。然而，这台手机曾被父亲砸碎，导致所有数据彻底丢失。母亲后来虽然更换了一部小米智能手机，但功能机上保存着珍贵的童年照片和表哥的影像。作为一名科技爱好者，叙述者产生了利用现有技术从老旧电子设备中提取遗失内容的想法。他意识到，这类功能机通常依赖闪存卡作为存储介质，这促使他将怀旧情愫转化为严谨的技术探究欲。几天后，母亲拿出了那台具有怀旧意义的旧功能机。叙述者仔细检查了设备，并观察到存储卡槽内并没有任何存储介质。他向母亲解释了这一情况，并推测存储卡可能在手机被砸坏的那天就神秘失踪了。最终叙述者得出结论，关于“何时提取数据”的疑问本身就是一个不切实际的假设，那些珍贵的数字内容可能从未完整地保存到现在。文章以一种温柔的接纳姿态结束，探讨了成长过程中那些未被察觉的遗憾。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/05/17/DeepSeek-TUI-%E5%88%9D%E5%B0%9D%E8%AF%95/" title="DeepSeek TUI 初尝试"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-17</div><div class="info-item-2">DeepSeek TUI 初尝试</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者作为 DeepSeek 忠实用户的长期使用体验与最新发现。作者最初被 DeepSeek 吸引，因其开源特性带来代码透明与掌控权，API 按量付费模式对个人开发者极为经济，相比 Claude Code 等按月订阅方案更为灵活。近期因 Trae 引入高价排队机制而放弃使用，转而重新关注 iFlow CLI 但渴望更优的开源替代品。在社交媒体上发现由非专业出身的开发者 Hunter Bown 创建的 DeepSeek TUI，这是一款开源社区出品的命令行 Agent 工具。安装通过 npm 一行命令完成，初始化界面支持语言选择与 API Key 输入，默认使用 DeepSeek V4 Pro 并自动根据任务切换至 V4 Flash 以节省成本。其左侧面板实时展示 AI 当前操作、错误信息及 Token 预估费用，透明化设计让用户清楚每一步进展。作者利用该工具解决了之前由同一模型在 iFlow CLI 中编写的有问题的 PJAX 友链代码，实现了“自己修复自己 Bug”的效果。最后作者计划用 DeepSeek TUI 基于 SMTP 和 RSS 为静态网站搭建文章更新邮件提醒功能，旨在提供更纯粹、不依赖第三方平台的订阅体验，并充分利用闲置的邮箱地址。全文展现了开源工具链的自由度与社区创新的价值。</div></div></div></a><a class="pagination-related" href="/2026/12/07/Ego-Lite-%E4%BD%93%E9%AA%8C%E6%8A%A5%E5%91%8A/" title="Ego Lite 体验报告"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="info-item-2">Ego Lite 体验报告</div></div><div class="info-2"><div class="info-item-1">本文介绍了 Ego Lite 浏览器这款专为 AI Agent 设计的工具，它基于 Chromium 核心技术，并非面向人类用户，而是旨在帮助需要联网操作的 Agent 完成信息检索和数据获取任务。这款浏览器可以通过 GitHub 或官方网站下载，其核心功能是通过 Agent 调用 ego-browser 技能来实现的。当 AI 需要进行互联网搜索，例如查询天气预报、获取新闻资讯或查找编程库时，Agent 就会调用此技能，从而让 AI 能够自主上网搜索、阅读和掌握所需信息。Ego Lite 允许用户设定默认搜索引擎，支持百度、必应、谷歌等多种搜索引擎，确保 AI 搜索任务的统一性。与传统依赖特定插件的模式不同，Ego Lite 提供了一种无感知的集成解决方案，使得支持 Skill 的 AI 模型能够更高效地完成需要实时网络信息的任务，极大地增强了 AI 的信息获取能力。该浏览器只需常驻后台，等待 Agent 随时调用即可。</div></div></div></a><a class="pagination-related" href="/2026/10/08/%E5%86%85%E7%BD%91-Matrix-%E4%BD%93%E9%AA%8C/" title="内网 Matrix 体验"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-08</div><div class="info-item-2">内网 Matrix 体验</div></div><div class="info-2"><div class="info-item-1">本文描述了作者在尝试搭建 Matrix 环境时，遇到的技术挑战和安全困境。最初，作者使用 Tailscale 搭建了内网服务，但其 ntfy 消息提醒功能未能正常工作。在转向 Tailscale 之前，作者曾利用 Cloudflare ZeroTrust 将 Matrix 和 ntfy 分别部署在不同的子域名下，但出于对外网安全风险的担忧，最终切换到了内网方案。Tailscale 的限制使得作者只能使用 1 个域名，这导致了 ntfy 无法获得独立域名，只能依赖 OpenResty 进行路径转发，但该转发路径设置存在疑问。作者评估了多种解决方案，包括使用 iamb 等待的邮件提醒，或者回归外网自托管 Matrix 以实现联邦连接。然而，考虑到国内网络环境可能无法连接到国际联邦，这种自托管方案仍需慎重考虑。鉴于当前内网环境无法实现可靠的消息接收体验，作者正在重新评估整个配置，并考虑是否需要开启一个外网端口，或者彻底删除现有配置。</div></div></div></a><a class="pagination-related" href="/2026/05/11/%E9%87%8D%E6%9E%84%E4%BA%86%E7%BD%91%E7%AB%99%E7%9A%84%E8%AF%B4%E8%AF%B4%E8%84%9A%E6%9C%AC/" title="重构了网站的说说脚本"><img class="cover" src="/assets/images/cover/code.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-11</div><div class="info-item-2">重构了网站的说说脚本</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者将网站说说功能从本地文件管理迁移到远程拉取架构，解决 Git 提交历史臃肿的技术债务。随后，作者重构了标签系统，编写了两个 Python 脚本：auto-essay-tags.py 批量调用大语言模型 API 为已有说说自动生成社交媒体风格标签，essay.py 则用于新增说说时自动获取时间、生成唯一 key 并调用 API 打标签，两者共用同一标签库 essay-tags.md。文章还探讨了在轻量级标签生成场景下，长上下文并非最优解——传递最小必要信息更高效，并质疑当前 AI 厂商依赖长上下文消耗 Token 的商业模式可能扭曲了技术发展方向。</div></div></div></a><a class="pagination-related" href="/2026/07/01/%E8%A2%AB-Vercel-%E5%8D%A1%E4%BA%8C%E6%AC%A1%E9%AA%8C%E8%AF%81%E4%BA%86/" title="被 Vercel 卡二次验证了"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">被 Vercel 卡二次验证了</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者因浏览器被彻底重装导致所有浏览数据、缓存和登录状态丢失后，尝试通过“忘记密码”找回账户时遭遇的困境。当作者需要登录 Vercel 平台管理数据库时，系统强制要求输入 2FA 动态验证码，而此前备份的密钥已丢失，导致无法登录。作者批评了这种强制 2FA 对个人开发者的不便，认为在浏览器缓存清空的极端情况下，它反而成为障碍。在通过搜索引擎和官方客服均无法找到解决方案后，作者借助 AI 工具 DeepSeek 获取了之前从未注意到的 Vercel 账户恢复申请官方链接，并按照指引提交了申诉表单，目前正在等待审核团队处理。文章通过这一经历反映了云服务账户恢复机制在复杂场景下的不足，以及 AI 工具在解决具体技术问题中的实用价值。</div></div></div></a><a class="pagination-related" href="/2026/04/19/%E5%85%B3%E4%BA%8E%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E6%80%9D%E8%80%83/" title="关于个人网站的思考"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-19</div><div class="info-item-2">关于个人网站的思考</div></div><div class="info-2"><div class="info-item-1">本文探讨了作者重新审视个人网站价值的经历。作者通过分析 Cloudflare 后台数据发现，大量访客实为 AI 公司部署在西方的爬虫，它们批量下载中文内容用于模型训练却不贡献搜索引擎索引，导致其个人网站几乎无法被搜索到。作者与朋友的争论引出核心观点：个人网站不是保存工具，而是一个游乐场——配置 CDN、分析流量、甚至与爬虫斗智斗勇的过程本身就是乐趣。尽管知道内容可能被 AI 消化、姓名被抹去，作者仍选择继续更新，因为游戏的意义在于过程而非结局。文章反思了在 AI 时代个人创作的被利用与独特性的消解。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">梁栋烨</div><div class="author-info-description">存粹是可贵的东西。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/bllyds999/"><i class="fab fa-github"></i><span>Follow</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/3632318820387151" target="_blank" title="哔哩哔哩"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a><a class="social-icon" href="https://www.douyin.com/user/MS4wLjABAAAA39yMS0wkydZ8LqO5T4bvq_OLr_2gVInpZM5OZ5f_LwDCx2DOWkORkzoMrso0qAbX?from_tab_name=main" target="_blank" title="抖音"><i class="fab fa-tiktok"></i></a><a class="social-icon" href="https://qm.qq.com/q/yFLrQDZHoW" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:contact@090909.top" target="_blank" title="电子邮箱"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">新一年，新纯粹；新执着，新的爱。</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本"><img src="/assets/images/cover/code.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="新的图片传输脚本"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本">新的图片传输脚本</a><time datetime="2026-12-09T04:42:52.000Z" title="发表于 2026-12-09 12:42:52">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="整理一些老文章"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章">整理一些老文章</a><time datetime="2026-12-08T13:58:51.000Z" title="发表于 2026-12-08 21:58:51">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="小房子和老房子"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子">小房子和老房子</a><time datetime="2026-12-08T13:12:36.000Z" title="发表于 2026-12-08 21:12:36">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="独立博客圈的未来"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来">独立博客圈的未来</a><time datetime="2026-12-08T04:01:07.000Z" title="发表于 2026-12-08 12:01:07">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="跑了好几趟厕所"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所">跑了好几趟厕所</a><time datetime="2026-12-08T03:22:42.000Z" title="发表于 2026-12-08 11:22:42">2026-12-08</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/assets/images/cover/code.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 梁栋烨</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div><div class="footer_custom_text"><a href="/sitemap.xml">网站地图</a> <a href="/atom.xml">订阅</a> <a href="javascript:stroll()">闲逛</a> <a href="javascript:blindbox()">盲盒</a> <a href="mailto:subscribe@090909.top">邮件推送</a> <br> <div id="friends"></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><script src="/js/tw_cn.js?v=5.5.5"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/assets/js/stroll.js"></script><script src="/assets/js/blindbox.js"></script><script src="/assets/js/friends.js"></script><script src="/assets/js/routing.js"></script><script src="/assets/js/fix.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://statistics.090909.top/script.js', {
+      'data-website-id': 'c6e39aa4-681a-4d9a-ba89-33415a3ba7ca',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}&path=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://statistics.090909.top/api/websites/c6e39aa4-681a-4d9a-ba89-33415a3ba7ca/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews) {
+            pagePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors) {
+            siteUV.textContent = typeof data.visitors.value !== 'undefined' ? data.visitors.value : data.visitors
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews) {
+            sitePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>

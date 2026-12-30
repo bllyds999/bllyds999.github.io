@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>关于个人网站的思考 | 他说</title><meta name="author" content="梁栋烨"><meta name="copyright" content="梁栋烨"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本文探讨了作者重新审视个人网站价值的经历。作者通过分析 Cloudflare 后台数据发现，大量访客实为 AI 公司部署在西方的爬虫，它们批量下载中文内容用于模型训练却不贡献搜索引擎索引，导致其个人网站几乎无法被搜索到。作者与朋友的争论引出核心观点：个人网站不是保存工具，而是一个游乐场——配置 CDN、分析流量、甚至与爬虫斗智斗勇的过程本身就是乐趣。尽管知道内容可能被 AI 消化、姓名被抹去，作者">
+<meta property="og:type" content="article">
+<meta property="og:title" content="关于个人网站的思考">
+<meta property="og:url" content="https://090909.top/2026/04/19/%E5%85%B3%E4%BA%8E%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E6%80%9D%E8%80%83/index.html">
+<meta property="og:site_name" content="他说">
+<meta property="og:description" content="本文探讨了作者重新审视个人网站价值的经历。作者通过分析 Cloudflare 后台数据发现，大量访客实为 AI 公司部署在西方的爬虫，它们批量下载中文内容用于模型训练却不贡献搜索引擎索引，导致其个人网站几乎无法被搜索到。作者与朋友的争论引出核心观点：个人网站不是保存工具，而是一个游乐场——配置 CDN、分析流量、甚至与爬虫斗智斗勇的过程本身就是乐趣。尽管知道内容可能被 AI 消化、姓名被抹去，作者">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://090909.top/assets/images/cover/other.webp">
+<meta property="article:published_time" content="2026-04-19T06:45:52.000Z">
+<meta property="article:modified_time" content="2026-12-08T13:52:23.000Z">
+<meta property="article:author" content="梁栋烨">
+<meta property="article:tag" content="个人网站">
+<meta property="article:tag" content="使用体验">
+<meta property="article:tag" content="大语言模型">
+<meta property="article:tag" content="技术折腾">
+<meta property="article:tag" content="生活感悟">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://090909.top/assets/images/cover/other.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "关于个人网站的思考",
+  "url": "https://090909.top/2026/04/19/%E5%85%B3%E4%BA%8E%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E6%80%9D%E8%80%83/",
+  "image": "https://090909.top/assets/images/cover/other.webp",
+  "datePublished": "2026-04-19T06:45:52.000Z",
+  "dateModified": "2026-12-08T13:52:23.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "梁栋烨",
+      "url": "https://090909.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/assets/images/logo.ico"><link rel="canonical" href="https://090909.top/2026/04/19/%E5%85%B3%E4%BA%8E%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E6%80%9D%E8%80%83/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="manifest" href="/assets/pwa/manifest.json"/><link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo.ico"/><link rel="mask-icon" href="/assets/images/logo.ico" color="#5bbad5"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '关于个人网站的思考',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/pagination.css"><link rel="stylesheet" href="/assets/css/svg.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="他说" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/assets/images/cover/other.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">他说</span></a><a class="nav-page-title" href="/"><span class="site-name">关于个人网站的思考</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">关于个人网站的思考<a class="post-edit-link" href="trae-cn://file/Users/liangdongye/Documents/bllyds999.github.io/source/_posts/关于个人网站的思考.md" title="编辑" target="_blank"><i class="fas fa-pencil-alt"></i></a></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-04-19T06:45:52.000Z" title="发表于 2026-04-19 14:45:52">2026-04-19</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-08T13:52:23.000Z" title="更新于 2026-12-08 21:52:23">2026-12-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E6%9D%82%E8%B0%88%E5%B0%8F%E7%AB%99/">梁栋烨的杂谈小站</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2.5k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>7分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;该文章距今发布已过&quot;,&quot;messageNext&quot;:&quot;天，内容可能已不再适用！&quot;,&quot;postUpdate&quot;:&quot;2026-12-08 21:52:23&quot;}" hidden></div><p>我决定重新看待个人网站这件事。这不是一个突然的念头，而是一系列事情堆积之后，自然落下的一个句号。前几天我打开 Cloudflare 统计后台，发现大部分访问者用的还是 HTTP 1.1 或者 HTTP 2.0，HTTP 3.0 寥寥无几。我的网站在中国、美国、荷兰、新加坡、德国都有访问，中国更是有 3996 次。</p>
+<p>数据看着很惊喜，但我好像在那一个瞬间明白了什么。我说不清楚，只是觉得那些数字背后，好像不是我期待的那种东西。我尝试在各大搜索引擎搜索（必应、百度，国内就这两家）自己的名字。出来的不是我的网站，翻页也找不到。只能搜到和我名字差不多的人——有的来自某科学院（梁栋）、有的来自某三甲医院（梁栋）、有的来自某公司的专利申请页面（汽车专利，梁栋烨）。</p>
+<p>但就是没有我的个人主页，我尝试直接搜索自己的域名。结果排在第一位的是我之前用这个域名搭建的旧站，链接早就失效了。搜索引擎记住了我的过去，却无视了我的现在。那个失效的链接像一个幽灵，比我亲手搭建的新主页更有权重，仅仅因为它存在得更久。我去微软站长工具看了 Sitemap 的抓取记录，明明几天前还有爬虫自动抓取。可我就是什么都找不到，仿佛这些爬虫从来没来过。</p>
+<p>后来我求助 DeepSeek，它告诉我可能是被某些 AI 公司拿去训练模型了。HTTP 1.1 占了 46%，用户来源大多是西方国家——美国、德国、荷兰。我做的是中文内容，顶多是亚太地区的人会看，为什么西方国家会有那么高的访问量？因为那些 AI 公司的抓取服务器就部署在那里。它们不是来浏览的，是来批量下载的。</p>
+<p>我的中文内容对它们来说是宝贵的非英语语料，无论我写的是博客、随笔还是个人思考，对 AI 来说都只是干净的、可用的、免费的中文数据。而这些爬虫不贡献索引，它们不通知 Google 或百度“这个页面很重要”。它们悄悄地来，打包带走，然后离开。人工智能给了我一个比喻，我觉得特别准确。它说腾讯、微软那些大网站，就像是百货大楼面前停了很多辆车。</p>
+<p>我朋友的网站，就像是家门口停了很多车。而我的网站，就像是家门口停了很多辆不知道谁运来的烂单车，它们从我的家门口刮了一点墙皮，不留痕迹就走了。更可笑的是，我没法向法院证明我的家被很多流浪汉刮了墙皮，证明我的网站是有很多人访问过的。因为这些爬虫本来就不走合法渠道。我算了一下，它们赚了我的宽带费。</p>
+<p>虽然我用的是 Cloudflare Pages 和 Cloudflare CDN，全都免费挡下来了。但假如我没有托管到 Cloudflare 呢？假如我的源站直接暴露在外面，那些爬虫的请求会直接打到我的服务器上，带宽成本由我承担。它们拿走我的内容训练模型卖钱，而我付账单。这不是比喻，这是很多个人站长真实经历过的事情。Cloudflare 是我的免费保安，它也让我和成本之间隔了一层。</p>
+<p>我看到的是“缓存率越来越高”，而不是“源站被锤烂了”。如果哪天 Cloudflare 不再免费，或者哪天 AI 爬虫找到了绕过 CDN 的方法，那个账单会替我这些年所有的“免费”一次性结清。总有人问我，搞个人网站到底有什么用？域名只是你暂时租的，任何人都可以宣称自己出身在 2009 年 9 月 9 日，把自己的生日作为网站域名 <code>090909.top</code>，并且还觉得自命不凡。</p>
+<p>任何一个犯罪团伙、黄色佬都可以在我域名不再续费后，花更高价把我辛苦运营一年、十年、五十年的网站变成从来没存在过，点进去就会有一堆不健康的广告弹出来。反倒是像我那个朋友一样，把自己的每一天写在纸上，放到冰箱里开启干燥模式，存储得久。他是这样说的：四十八块钱可以买好多个记事本，它们都可以是牛皮纸。当他伤心了，就在笔记本上写一条说说，心情好了就在里面写一篇文章。</p>
+<p>如果哪天朋友要来家里做客，就把日记本打开给他们看，朋友们就会在笔记本上写上自己的名字和留言。这种东西，保存多少个朝代都不会坏！在那个朋友面前，我会笑着说，你还是太肤浅了。如果我的目的是为了保存，为了更好地记录自己，把自己活出主角，拥有一大堆现实朋友，那我肯定会和你一样，把它写在记事本里，放进冰箱里，周围放些樟脑丸。</p>
+<p>作为一名一开始就是奔着自动化而去学习的编程爱好者，我当然可以写一个脚本，花一些钱把我的文章、字体、相册、评论甚至友链重新打印出来，成一本书。可是为什么我不一开始就买一本笔记本，而是搞个人网站呢？一切只是为了好玩。我朋友把个人网站当成一个工具——保存、记录、展示给朋友看。所以他用工具的逻辑来衡量：成本、风险、耐久性。他的结论没错，但前提错了。</p>
+<p>我不是在找一个工具，我是在找一个游乐场。写脚本把文章打印成书，那是项目，不是游乐。把日记放进冰箱保存，那是仓储，不是游乐。担心域名被抢注变成垃圾网站，那是风险控制，而我在游乐场里根本不在乎围墙外的事。我学编程不是为了更高效地生活，我是为了好玩。配置 Cloudflare CDN，好玩。看后台数据猜流量来源，好玩。发现爬虫在偷墙皮然后生气，也好玩。</p>
+<p>甚至和朋友争辩“个人网站有什么用”，本身就好玩。四十八块钱买一堆牛皮纸笔记本，那是消费。花四十八块钱买个域名，那是开始一场游戏。游戏不需要理由，游戏不需要保存多少个朝代，游戏的意义就在玩的过程里。他用了错误的坐标系来测量我，他在用“保存工具”的坐标系测量一个游乐场，当然测不准。如果有一天我的域名真的被抢注了，我会难过，但我不会后悔，因为好玩的过程已经发生过了。</p>
+<p>我突然想到一个很荒诞的笑话。或许我比我的朋友“被保存”得更久。虽然那些 AI 公司在清洗数据时，会让模型忘了我叫什么名字，但是当某个操作员因为自己的不小心而让 AI 以我的口吻说话，还赞扬 AI 有了人性时，笑话反而在此处展开。那些 AI 可能分不清自己到底是王科文还是梁栋烨，又或是吴语涵、谭梦晴。</p>
+<p>但那已经没必要了，至少对于那些 AI 公司来说，此刻的 AI 才真正有了“人性”，他们又可以发论文搞钱了。他们不需要分清我们是谁，他们需要的恰恰是“分不清”。分不清意味着你的独特性被溶解了。你的语气、你的思考、你的反讽、你藏在文字里的那个“你”——全都被磨成了均匀的粉末，和其他人的粉末混在一起，压制成一块叫做“人性”的砖。然后他们拿着这块砖说，看，我们的 AI 有灵魂了。</p>
+<p>但灵魂从来不是混合物。灵魂是一个人看到某个东西时独有的反应，是只有自己觉得好笑的笑话，是写日记时某个细微的措辞选择。这些东西一旦被粉碎、混合、蒸馏，剩下的东西不叫人性，叫“人性感”——一种让投资者和读者觉得“像那么回事”的仿真材料。我朋友把日记本锁在冰箱里，至少他的名字还贴在封面上。我的文字被 AI 消化后，连我的名字都被洗掉了。他们发论文，他们搞钱，他们庆祝 AI 拥有了人性。</p>
+<p>而我在个人网站里写下的那些东西，那些真正属于人的、细微的、不值钱的但独一无二的痕迹，变成了这场庆祝里不被看见的燃料。可是我还是会继续更新我的网站。不是因为我不知道这些，恰恰是因为我知道。我知道域名是租的，知道爬虫在偷我，知道搜索引擎找不到我，知道我写的每一个字都可能变成某个模型里的一个 Token 然后被忘记。</p>
+<p>但我的网站不是一个保存工具，它是一场游戏。游戏的意义不在结局，在玩的每一刻。那些烂单车还在我家门口停着，还在刮我的墙皮。但这是我选的。我选了一个会被看见但不一定被认出、会被消耗但不一定被记得的方式，存在于这个互联网上。这不好笑吗？这太他妈好笑了。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://090909.top">梁栋烨</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://090909.top/2026/04/19/%E5%85%B3%E4%BA%8E%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E6%80%9D%E8%80%83/">https://090909.top/2026/04/19/%E5%85%B3%E4%BA%8E%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99%E7%9A%84%E6%80%9D%E8%80%83/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://090909.top" target="_blank">他说</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%94%9F%E6%B4%BB%E6%84%9F%E6%82%9F/">生活感悟</a><a class="post-meta__tags" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/">个人网站</a><a class="post-meta__tags" href="/tags/%E6%8A%80%E6%9C%AF%E6%8A%98%E8%85%BE/">技术折腾</a><a class="post-meta__tags" href="/tags/%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">使用体验</a><a class="post-meta__tags" href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">大语言模型</a></div><div class="post-share"><div class="social-share" data-image="/assets/images/cover/other.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/04/19/Workers-%E5%92%8C-Pages-%E7%9A%84%E5%8C%BA%E5%88%AB/" title="Workers 和 Pages 的区别"><img class="cover" src="/assets/images/cover/other.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Workers 和 Pages 的区别</div></div><div class="info-2"><div class="info-item-1">本文介绍了 Cloudflare Workers 与 Pages 两种原生部署模式的区别。文章从域名入手，指出 Workers 使用 workers.dev 而 Pages 使用 pages.dev。接着深入分析 Workers 的两种形态：Serverless 和静态 Workers。Serverless 以函数形式处理请求，存在冷启动问题，仅有算力无存储，需搭配云数据库如 Neon、MongoDB 使用；静态 Workers 则能连接 GitHub 仓库自动构建静态站点，但每次需回源计算，无法充分利用 Cache Rules。文章还对比了 Workers 与 Pages 在部署流程上的差异，并提供了使用 Wrangler 命令行工具推送代码到 Pages 或 Workers 的实战示例，帮助读者根据项目类型选择合适方案。</div></div></div></a><a class="pagination-related" href="/2026/04/19/Cloudflare-AI-%E9%98%B2%E6%8A%A4%E7%9A%84%E5%BD%B1%E5%93%8D/" title="Cloudflare AI 防护的影响"><img class="cover" src="/assets/images/cover/other.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Cloudflare AI 防护的影响</div></div><div class="info-2"><div class="info-item-1">本文介绍了 Cloudflare AI 防护功能对网站搜索引擎排名的影响及其解决方案。当用户开启 Cloudflare 的 AI 防护后，系统会自动生成一份 robots.txt 文件，即使网站原本没有该文件，也会禁止绝大部分 AI 和爬虫访问，导致网站在搜索引擎中掉排名甚至无法被搜到。作者通过必应警告发现了这一隐藏问题，并指出除非用户完全不关心网站排名且只希望朋友访问，否则应当关闭该自动功能，自行编写合适的 robots.txt。文章反思了个人网站运维中容易被忽视的细节，强调即便掌握 Linux 等运维技能，仍可能因这类小配置影响网站可见性。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/05/11/%E9%82%AE%E7%AE%B1%E5%92%8C%E5%BE%AE%E4%BF%A1%E7%9A%84%E5%AF%B9%E6%AF%94/" title="邮箱和微信的对比"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-11</div><div class="info-item-2">邮箱和微信的对比</div></div><div class="info-2"><div class="info-item-1">本文探讨了邮箱与微信作为工作沟通工具的优缺点。文章指出，邮箱具备法律证据效力、正式性和可追溯性，但缺乏即时性，且多设备同步存在 IDLE 技术限制，导致消息推送延迟；微信即时性强、门槛低，但功能臃肿、隐私边界模糊，且碎片化沟通难以形成严谨证据链。作者认为两派观点各有偏颇，工具选择受制于职场环境与用户需求，理想方案是依据场景组合使用，但现实中难以实现。文章旨在为在两者间摇摆的用户提供参考。</div></div></div></a><a class="pagination-related" href="/2026/07/01/%E6%89%80%E4%BB%A5%EF%BC%8C%E6%88%91%E6%94%BE%E5%BC%83%E4%BA%86-Brave/" title="所以，我放弃了 Brave"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">所以，我放弃了 Brave</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者放弃使用 Brave 浏览器的缓慢心路历程及其后续的浏览器选择困境。文章起因于一次字体设置的意外损坏，作者在尝试修复时发现 Brave 的封闭性导致无法像 Google Chrome 那样轻松重置，从而引发了对这款曾陪伴创业、熬夜、焦虑的“老朋友”的失落感。随后作者在 AI 的建议下逐一评估 Firefox、Google Chrome、Microsoft Edge、Safari 以及开源 Chromium，却因对 Mozilla 界面的厌倦、对 Google 庞大监控的反感、对 Edge 强制升级的厌恶而无法接受，Safari 虽界面干净但缺失自动填充等习惯功能，Chromium 则缺乏生活痕迹。作者以“巨蟒吞狮”的比喻反思自身因缺乏勇气而困守舒适区，最终在朋友博客的评论区发现仅剩机械的爬虫记录，并深刻质疑自己过往的“挣脱”实则是“逃窜”，暴露出对热爱与自我证明的深层迷茫。</div></div></div></a><a class="pagination-related" href="/2026/05/08/AI-%E8%87%AA%E5%8A%A8%E7%94%9F%E6%88%90%E6%96%87%E7%AB%A0%E6%A0%87%E7%AD%BE/" title="AI 自动生成文章标签"><img class="cover" src="/assets/images/cover/code.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-08</div><div class="info-item-2">AI 自动生成文章标签</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者为解决博客文章标签利用率低的问题而编写的 Python 自动化脚本。该脚本利用 DeepSeek API 为每篇文章生成 5 个适合 SEO 的标签，并优先复用已有的标签库以避免重复。脚本自动读取 Markdown 文件，调用 API 后解析返回的标签，插入到文件的 frontmatter 中，同时更新一个标签总和文件，确保每次运行只载入当前文章和标签列表，从而降低上下文熵增。作者还建议配合 Git 管理文章目录以防数据丢失。该脚本有效简化了标签分配流程，提升了博客 SEO 优化效率。</div></div></div></a><a class="pagination-related" href="/2026/06/01/%E5%B0%9D%E8%AF%95%E5%9B%9E%E5%BD%92%E5%BB%BA%E7%AB%99%E7%9A%84%E5%88%9D%E5%BF%83/" title="尝试回归建站的初心"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-01</div><div class="info-item-2">尝试回归建站的初心</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在管理个人网站和 B 站信箱过程中经历的反思与回归。作者首先描述了 B 站信箱因评论被顶到热门而充斥陌生人的无效留言，使其难以分辨真实交流，转而通过回看视频评论区逐条回复来寻求真实感。接着，作者回顾了个人网站建设中因添加过多定制功能如毛玻璃卡片、深色模式等导致界面臃肿混乱，最终意识到最初的主题简洁完整，决定换回旧主题以回归初心。由于缺乏 Git 记录，作者借助 MATUGEN 生成配色方案，并利用 GLM 将配色写入主题，预期呈现更明亮清新的效果。同时，作者保留了部分实用功能如 CSS 覆写规则、404 页面自动修复、友链模块和评论区头像解析，实现删繁就简的融合升级。最后，作者反思过度美化的教训，强调简洁是需学习的克制，并建议访客在重新访问前清空浏览器缓存以避免样式冲突。</div></div></div></a><a class="pagination-related" href="/2026/06/12/%E5%B9%B4%E5%88%9D%E9%82%A3%E5%87%A0%E4%B8%AA%E7%BD%91%E7%AB%99/" title="年初那几个网站"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-06-12</div><div class="info-item-2">年初那几个网站</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者从 2023 年底开始个人博客建设的心路历程。最初使用 Jekyll 引擎和 Giscus 评论系统搭建 GitHub 小站，但缺乏人气，整活多于真实表达。受 S 佬和一位记录孩子幼儿园生活的博主启发，作者意识到博客应记录生活而非单纯展示技术。随后尝试 Butterfly 主题等二次元风格，却因害怕朋友关注而频繁删站，陷入技术站与生活站的分裂困惑——技术内容无人评论，生活内容又显得抱怨。直到阅读拾月的博客，看到 300 条评论，作者才领悟到博客的本质是持续记录自己，而非追求外在认可。经历无数次主题更换和账号封禁后，作者最终明白：博客是自己的花园，喜欢才是网站存活的关键。从安装 Arch 的教程到英语考试说说，最初的日记页面早已暗示了“记录自己”的初心。文章反思了社交媒体与博客的平行关系，以及年轻时的极端与浮于表面，最终回归到坚持写作、不刻意迎合的朴素道理。</div></div></div></a><a class="pagination-related" href="/2026/08/01/%E9%82%A3%E7%AF%87%E6%96%87%E7%AB%A0%E7%9A%84%E8%AF%84%E8%AE%BA%E8%80%85/" title="那篇文章的评论者"><img class="cover" src="/assets/images/cover/dream.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-01</div><div class="info-item-2">那篇文章的评论者</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者购买一款可投影时间的时钟及其使用体验，并由此引发了一段令人不安的网络隐私事件。文章描述了投影钟小巧精致、无需对焦联网、能清晰报时的特点，作者认为它比传统投影仪更实用，母亲也十分赞同。作者为此撰写博客文章准备发布，却意外在本地预览环境中发现一条来自陌生人的精准评论，对方甚至知道时钟摆放位置，随后还收到来自局域网的陌生文件传输请求。这一诡异经历让作者感到震惊与后怕，也促使他反思网络隔离、隐私安全以及被陌生人“看见”的复杂感受。文章从日常物件出发，将科技生活的温暖与潜在风险交织在一起，层层递进地展现出数字时代下个人空间的脆弱性。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">梁栋烨</div><div class="author-info-description">存粹是可贵的东西。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/bllyds999/"><i class="fab fa-github"></i><span>Follow</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/3632318820387151" target="_blank" title="哔哩哔哩"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a><a class="social-icon" href="https://www.douyin.com/user/MS4wLjABAAAA39yMS0wkydZ8LqO5T4bvq_OLr_2gVInpZM5OZ5f_LwDCx2DOWkORkzoMrso0qAbX?from_tab_name=main" target="_blank" title="抖音"><i class="fab fa-tiktok"></i></a><a class="social-icon" href="https://qm.qq.com/q/yFLrQDZHoW" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:contact@090909.top" target="_blank" title="电子邮箱"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">新一年，新纯粹；新执着，新的爱。</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本"><img src="/assets/images/cover/code.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="新的图片传输脚本"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本">新的图片传输脚本</a><time datetime="2026-12-09T04:42:52.000Z" title="发表于 2026-12-09 12:42:52">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="整理一些老文章"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章">整理一些老文章</a><time datetime="2026-12-08T13:58:51.000Z" title="发表于 2026-12-08 21:58:51">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="小房子和老房子"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子">小房子和老房子</a><time datetime="2026-12-08T13:12:36.000Z" title="发表于 2026-12-08 21:12:36">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="独立博客圈的未来"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来">独立博客圈的未来</a><time datetime="2026-12-08T04:01:07.000Z" title="发表于 2026-12-08 12:01:07">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="跑了好几趟厕所"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所">跑了好几趟厕所</a><time datetime="2026-12-08T03:22:42.000Z" title="发表于 2026-12-08 11:22:42">2026-12-08</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/assets/images/cover/other.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 梁栋烨</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div><div class="footer_custom_text"><a href="/sitemap.xml">网站地图</a> <a href="/atom.xml">订阅</a> <a href="javascript:stroll()">闲逛</a> <a href="javascript:blindbox()">盲盒</a> <a href="mailto:subscribe@090909.top">邮件推送</a> <br> <div id="friends"></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><script src="/js/tw_cn.js?v=5.5.5"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/assets/js/stroll.js"></script><script src="/assets/js/blindbox.js"></script><script src="/assets/js/friends.js"></script><script src="/assets/js/routing.js"></script><script src="/assets/js/fix.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://statistics.090909.top/script.js', {
+      'data-website-id': 'c6e39aa4-681a-4d9a-ba89-33415a3ba7ca',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}&path=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://statistics.090909.top/api/websites/c6e39aa4-681a-4d9a-ba89-33415a3ba7ca/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews) {
+            pagePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors) {
+            siteUV.textContent = typeof data.visitors.value !== 'undefined' ? data.visitors.value : data.visitors
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews) {
+            sitePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>

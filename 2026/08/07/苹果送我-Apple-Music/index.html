@@ -1,0 +1,603 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>苹果送我 Apple Music | 他说</title><meta name="author" content="梁栋烨"><meta name="copyright" content="梁栋烨"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本文介绍了作者在获得 Apple Music 一个月免费体验卡后，实际测试其搜索与曲库功能的过程。作者作为一名特摄爱好者，尝试搜索《海贼战队豪快者》《轰轰战队冒险者》等歌曲，却发现结果完全不相关，甚至出现张冠李戴的情况。为验证问题，作者对比了自建的 YesPlayMusic 播放器，发现相同关键词在后者中可以正常搜到并播放歌曲，从而证明 Apple Music 在模糊匹配和中文特摄曲库方面存在明显">
+<meta property="og:type" content="article">
+<meta property="og:title" content="苹果送我 Apple Music">
+<meta property="og:url" content="https://090909.top/2026/08/07/%E8%8B%B9%E6%9E%9C%E9%80%81%E6%88%91-Apple-Music/index.html">
+<meta property="og:site_name" content="他说">
+<meta property="og:description" content="本文介绍了作者在获得 Apple Music 一个月免费体验卡后，实际测试其搜索与曲库功能的过程。作者作为一名特摄爱好者，尝试搜索《海贼战队豪快者》《轰轰战队冒险者》等歌曲，却发现结果完全不相关，甚至出现张冠李戴的情况。为验证问题，作者对比了自建的 YesPlayMusic 播放器，发现相同关键词在后者中可以正常搜到并播放歌曲，从而证明 Apple Music 在模糊匹配和中文特摄曲库方面存在明显">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://090909.top/assets/images/cover/history.webp">
+<meta property="article:published_time" content="2026-08-07T02:11:27.000Z">
+<meta property="article:modified_time" content="2026-12-08T13:52:23.000Z">
+<meta property="article:author" content="梁栋烨">
+<meta property="article:tag" content="Apple Music">
+<meta property="article:tag" content="个人经历">
+<meta property="article:tag" content="使用体验">
+<meta property="article:tag" content="特摄剧">
+<meta property="article:tag" content="音乐平台">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://090909.top/assets/images/cover/history.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "苹果送我 Apple Music",
+  "url": "https://090909.top/2026/08/07/%E8%8B%B9%E6%9E%9C%E9%80%81%E6%88%91-Apple-Music/",
+  "image": "https://090909.top/assets/images/cover/history.webp",
+  "datePublished": "2026-08-07T02:11:27.000Z",
+  "dateModified": "2026-12-08T13:52:23.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "梁栋烨",
+      "url": "https://090909.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/assets/images/logo.ico"><link rel="canonical" href="https://090909.top/2026/08/07/%E8%8B%B9%E6%9E%9C%E9%80%81%E6%88%91-Apple-Music/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="manifest" href="/assets/pwa/manifest.json"/><link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo.ico"/><link rel="mask-icon" href="/assets/images/logo.ico" color="#5bbad5"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '苹果送我 Apple Music',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/pagination.css"><link rel="stylesheet" href="/assets/css/svg.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="他说" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/assets/images/cover/history.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">他说</span></a><a class="nav-page-title" href="/"><span class="site-name">苹果送我 Apple Music</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">苹果送我 Apple Music<a class="post-edit-link" href="trae-cn://file/Users/liangdongye/Documents/bllyds999.github.io/source/_posts/苹果送我-Apple-Music.md" title="编辑" target="_blank"><i class="fas fa-pencil-alt"></i></a></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-08-07T02:11:27.000Z" title="发表于 2026-08-07 10:11:27">2026-08-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-08T13:52:23.000Z" title="更新于 2026-12-08 21:52:23">2026-12-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E7%BA%AA%E5%AE%9E%E5%B0%8F%E7%AB%99/">梁栋烨的纪实小站</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1.9k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>5分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;该文章距今发布已过&quot;,&quot;messageNext&quot;:&quot;天，内容可能已不再适用！&quot;,&quot;postUpdate&quot;:&quot;2026-12-08 21:52:23&quot;}" hidden></div><p>7 月 14 日中午，我刚刚从床上爬起来，睡眼惺忪地摸过手机，就看到一封来自苹果的邮件静静躺在收件箱里。点开一看，原来是苹果送了我一张 Apple Music 一个月的体验卡——说是让我先免费试用三十天，觉得满意的话就继续付费订阅，要是不喜欢也可以随时取消，没有任何捆绑和套路。说实话，这种“先尝后买”的营销方式还挺人性化的，至少给人留了充分的考虑空间。我心里想着，反正白送的一个月，不用白不用，正好可以借这个机会好好体验一下这个被无数果粉吹上天的音乐服务到底有没有传说中那么神。毕竟平时总听人说 Apple Music 界面干净、推荐精准、音质出色，这次终于能亲自验证一下了。带着几分期待和好奇，准备开启我的 Apple Music 探索之旅。</p>
+<p>既然决定要尝试，那我肯定得拿自己最熟悉的内容来测试它的搜索和曲库能力。作为一名资深特摄宅，我电脑里收藏了无数超级战队的 OST 和主题曲，平日里听得最多的也是这些充满热血和情怀的歌曲。于是我想都没想，直接在 Apple Music 的搜索框里敲下了“海贼战队豪快者”——这可是超级战队系列中人气极高的一部作品，按道理说应该不难找到。然而搜索结果却让我当场愣住，页面上弹出的内容跟“海贼”没有半毛钱关系，甚至连“超级战队”这个关键词都没沾上边，全是些毫不相关的流行歌曲和艺人推荐。我不死心地又试了几种不同的关键词组合，结果依然如故，仿佛 Apple Music 的曲库里压根就不存在这部作品似的，这让我心里顿时凉了半截。</p>
+<p>我转念一想，会不会是我搜索的方式不太对，或者关键词用得不够精确？毕竟 Apple Music 的搜索逻辑可能和国内平台不太一样，也许需要更完整的作品名称才能命中目标。于是我调整了一下思路，重新输入了“轰轰战队冒险者”这个完整的官方译名，心想这次总该没问题了吧。果然，搜索结果里终于出现了超级战队相关的内容，我心里还暗暗松了口气。可当我满怀期待地点进去一看，封面和标题显示的居然是“爆上战队奔奔者”——一部跟轰轰战队主题完全风马牛不相及，甚至在作品内核和热血燃点上截然相反的作品。轰轰战队主打的是探险和寻宝的浪漫，而奔奔者走的是完全不同的风格路线。这已经不是“搜不准”的问题了，而是直接给我推了一个毫不相干的替代品，简直离谱到了极点。</p>
+<p>为了验证这到底是 Apple Music 独有的问题，还是说我使用的姿势真的不对，我打开了之前自己在服务器上部署的 YesPlayMusic——一个基于网易云音乐 API 的开源第三方播放器。出于公平对比的心态，我把刚才在 Apple Music 上搜索失败的那些歌曲名又重新输了一遍。结果令人意外的是，除了《轰轰战队冒险者》的主题曲因为网易云版权限制无法播放以外，《海贼战队豪快者》的片尾曲居然可以毫无障碍地搜索出来，并且能够正常播放。同样的关键词，在两个不同的平台上竟然呈现出截然不同的搜索结果，这已经足够说明问题了——根本不是我的操作有问题，而是 Apple Music 的搜索和曲库本身就存在明显的短板。连最基本的模糊匹配都做不好，更别提推荐了。</p>
+<p>经过这一番折腾，我终于看清了一个事实：Apple Music 并没有像那些数码博主和果粉们吹嘘的那样好用。仔细想想，那些人对它的推崇，更多是建立在和国内那些越来越臃肿的音乐平台对比的基础上的。国内的 App 动不动就塞进直播、短视频、商城、社交等各种冗余功能，而 Apple Music 至少界面干净、功能纯粹，没有那么多花里胡哨的干扰，所以在他们眼里就显得格外“清纯”和“高级”。他们把这种简约的设计理念等同于产品本身的优秀，却忽略了音乐服务最核心的本质——让用户能准确、快速地找到自己想听的歌。如果连这个基本需求都满足不了，界面再好看、生态再无缝，对我来说也只是个华而不实的空壳子罢了。</p>
+<p>然而问题是，我本来就是开源社区里那些真正“清纯”软件的忠实用户。我平时用的 YesPlayMusic 不仅界面简洁，而且搜索精准、操作流畅，没有任何多余的商业干扰。在这样的使用习惯下，Apple Music 引以为傲的“简约”对我来说根本算不上什么优势，甚至因为它糟糕的搜索体验，整体表现反而更差了。一想到接下来的三十天里，我都要在适应这个软件的古怪逻辑和自己的听歌习惯之间反复拉扯、不断妥协，我就觉得心累。更麻烦的是，如果我不付费的话，每次想听歌的时候可能会下意识地先打开 Apple Music，然后又因为找不到歌，白白浪费时间和情绪。</p>
+<p>为了彻底跳过这个别扭的流程，我干脆直接在订阅设置里把 Apple Music 的自动续费给关掉了。反正停掉之后，我的生活也不会因此发生任何改变——我依然可以在自己部署的 YesPlayMusic 上畅快地搜索和播放我喜欢的特摄歌曲，依然可以享受那种精准命中目标时的满足感。与其在一个不合适自己的平台上勉强适应，不如现在就果断收手，避免日后反复纠结。从今以后，我还是会习惯性地打开浏览器，登录我自己架设的服务，输入那些熟悉的名字，然后听到熟悉的旋律响起。这种踏实和自由的感觉，才是听音乐该有的样子。</p>
+<p>说到底，这根本就不是一个月付十块钱值不值的问题，而是使用方式和价值观层面的根本分歧。Apple Music所代表的那种封闭、标准化的消费模式，和开源社区所倡导的自由、个性化、自我掌控的精神，本质上就是两条完全不同的道路。可能对于我这种习惯了 DIY、习惯了自主搭建服务、习惯了在开源世界里自由驰骋的“乡巴佬”来说，还是更喜欢国内音乐平台那种庞大而杂乱的曲库覆盖，以及更贴合中文用户习惯的搜索和推送逻辑吧。虽然它们也有各自的缺点，但至少在我最需要的时候，能让我准确找到自己想要的那首歌。这份确定性，比任何精致的设计都更重要。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://090909.top">梁栋烨</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://090909.top/2026/08/07/%E8%8B%B9%E6%9E%9C%E9%80%81%E6%88%91-Apple-Music/">https://090909.top/2026/08/07/%E8%8B%B9%E6%9E%9C%E9%80%81%E6%88%91-Apple-Music/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://090909.top" target="_blank">他说</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BB%8F%E5%8E%86/">个人经历</a><a class="post-meta__tags" href="/tags/%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">使用体验</a><a class="post-meta__tags" href="/tags/%E7%89%B9%E6%91%84%E5%89%A7/">特摄剧</a><a class="post-meta__tags" href="/tags/Apple-Music/">Apple Music</a><a class="post-meta__tags" href="/tags/%E9%9F%B3%E4%B9%90%E5%B9%B3%E5%8F%B0/">音乐平台</a></div><div class="post-share"><div class="social-share" data-image="/assets/images/cover/history.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/08/07/%E8%81%8A%E4%B8%80%E4%B8%8B-TDM-%E6%98%AF%E4%BB%80%E4%B9%88/" title="聊一下 TDM 是什么"><img class="cover" src="/assets/images/cover/other.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">聊一下 TDM 是什么</div></div><div class="info-2"><div class="info-item-1">本文介绍了 TDM（文本扩散模型）的概念与应用。文章从 AI 生图过程切入，类比 Stable Diffusion 将噪声逐步解析为图像，引出 TDM 将类似技术用于文本生成。TDM 不同于传统 LLM 逐字输出，而是直接生成字符范围，在约 20 步内逐步填充、修改直至文本合理，并能同时处理所有内容，避免遗忘问题。文章也指出其缺陷，如可能产生逻辑矛盾，并以“独生女文章出现哥哥”为例说明。此外，文中提到谷歌 DeepMind 开源的 DiffusionGemma 模型已可体验，但目前编程与聊天能力尚不完善。作者认为该领域研究较少但有前景，有望加速长文生成。</div></div></div></a><a class="pagination-related" href="/2026/08/07/%E9%82%A3%E4%B8%A4%E4%B8%AA%E8%BD%AC%E5%AD%A6%E7%94%9F/" title="那两个转学生"><img class="cover" src="/assets/images/cover/dream.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">那两个转学生</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在初三时的一段校园青春回忆。两位转学来的女生成绩优异，很快成为全班关注的焦点，甚至引发同学们关于表白对象的讨论。作者的好兄弟喜欢其中一位，常来请教追求方法，作者随意支招，却并不真正在意。一次课间，作者戴着 MP3 听歌时，发现那两位女生正注视着他，并走到他身边。她们不顾作者“挡住出口”的质问，反而要求听歌，随后取出 MP3 的存储卡，将歌曲拷贝到自己的设备中，并低声交谈，似乎达成了某种共识。下午，好兄弟告诉作者，那两个女生可能喜欢他，作者却用轻浮的玩笑回应，表示可以去找已经转学的吴语涵。文章通过日常小事，细腻描绘了青春期少年内心的疏离与好奇，以及同学间微妙的情感流动。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/07/01/%E6%89%80%E4%BB%A5%EF%BC%8C%E6%88%91%E6%94%BE%E5%BC%83%E4%BA%86-Brave/" title="所以，我放弃了 Brave"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">所以，我放弃了 Brave</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者放弃使用 Brave 浏览器的缓慢心路历程及其后续的浏览器选择困境。文章起因于一次字体设置的意外损坏，作者在尝试修复时发现 Brave 的封闭性导致无法像 Google Chrome 那样轻松重置，从而引发了对这款曾陪伴创业、熬夜、焦虑的“老朋友”的失落感。随后作者在 AI 的建议下逐一评估 Firefox、Google Chrome、Microsoft Edge、Safari 以及开源 Chromium，却因对 Mozilla 界面的厌倦、对 Google 庞大监控的反感、对 Edge 强制升级的厌恶而无法接受，Safari 虽界面干净但缺失自动填充等习惯功能，Chromium 则缺乏生活痕迹。作者以“巨蟒吞狮”的比喻反思自身因缺乏勇气而困守舒适区，最终在朋友博客的评论区发现仅剩机械的爬虫记录，并深刻质疑自己过往的“挣脱”实则是“逃窜”，暴露出对热爱与自我证明的深层迷茫。</div></div></div></a><a class="pagination-related" href="/2026/04/16/%E8%AE%B0%E6%9F%90%E9%B1%BC%E5%B9%B3%E5%8F%B0%E5%9B%9E%E6%94%B6%E7%94%B5%E8%84%91/" title="记某鱼平台回收电脑"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-16</div><div class="info-item-2">记某鱼平台回收电脑</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在某鱼平台回收两台电脑的个人经历，包括一台联想 RTX 4060 游戏本和一台二手 MacBook Air。回收过程由顺丰快递员打包，但打包环境脏乱，电脑曾掉落沾有血水的地面，令作者心生厌恶。回收价格远低于预期，MacBook Air 仅卖出 1200 元，游戏本卖出 3500 元。更麻烦的是，因收款超过 3000 元，支付宝反复封禁作者收款功能，申诉后才恢复正常。作者由此深刻反思二手市场的混乱与平台漏洞，决定不再贪便宜购买来路不明的二手产品。最终，作者在父母支持下凑钱，通过苹果官网购买了 2025 年官翻 MacBook Air，配置为 M4 芯片、16GB 内存、256GB 磁盘、黑色外壳，价格 5899 元。文章表达了作者对官方渠道的信任，以及对二手平台和第三方回收的彻底抵触。</div></div></div></a><a class="pagination-related" href="/2026/07/03/%E6%88%91%E5%92%8C%E5%A5%BD%E6%9C%8B%E5%8F%8B%E8%AE%A8%E8%AE%BA%E9%BE%99%E9%AA%91/" title="我和好朋友讨论龙骑"><img class="cover" src="/assets/images/cover/dream.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-03</div><div class="info-item-2">我和好朋友讨论龙骑</div></div><div class="info-2"><div class="info-item-1">本文描述了主人公以时空回溯者的身份重返过去校园的离奇经历。他精准地预判着每一片光斑的轨迹，与老朋友黄洋自然而然地重聚，并发现就连课桌上的划痕都分毫不差，但本该在不同年级相识的朋友却齐聚一堂。在与黄洋相处时，他凭借对假面骑士设定的深入了解引发对方共鸣，两人从骑士装甲材质聊到哲学隐喻。成绩的稳步提升不仅源于试题风格恰好契合他的能力，更带来了家庭氛围的缓和，让争吵消弭于无形。校园建筑呈现出高层现代与底层老旧交错的独特风貌，新旧气息却和谐共生。正当主人公与黄洋为特摄设定争执并模仿剧中打斗时，黄洋一拳挥来，他抄起塑料板凳反击，却不慎将对方击倒——黄洋后脑磕在台阶上发出闷响。紧接着视野急剧闪烁，一切褪色消融，主人公惊醒后发现躺在自家床上，窗外是凌晨灰蓝色的天光。原来整个下午的校园经历只是一场由“下午放学”场景构成的梦境，而现实中的他早已离开校园，在深夜睡到了天未亮。这种时间线的割裂与梦境嵌套，揭示了记忆与现实的微妙错位。</div></div></div></a><a class="pagination-related" href="/2026/08/05/%E5%88%B0%E5%BA%95%E6%98%AF%E8%B0%81%E8%AF%B4-AI-%E6%97%A0%E6%95%8C%E7%9A%84/" title="到底是谁说 AI 无敌的"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-05</div><div class="info-item-2">到底是谁说 AI 无敌的</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在使用 AI 及 Codex 完成自媒体和模组移植编程工作时，发现 AI 大语言模型集体“降智”的现象，尤其对 DeepSeek 的表现感到失望。作者回忆了以往与 R1 模型交流时虽有幻觉但更具趣味和上下文意识的体验，对比当下模型输出“不是人话的人话”，认为新模型虽增加了多模态和编程能力，但可能只是数据集替换或算法调整后的“专精模型”，对普通用户并不友好。作者还反思了自己依赖 AI 的心态变化，从把 AI 当作朋友到视其为仆人，承认自身懒惰、不愿配置 Skill 或 Codex，认知渠道单一，最终陷入既不会用 AI 也不会手动实操的摆烂状态。文章通过个人经历，表达了对 AI 技术进步与用户体验之间落差的感慨。</div></div></div></a><a class="pagination-related" href="/2026/04/16/%E6%88%91%E7%9A%84-AI-%E7%BC%96%E8%BE%91%E5%99%A8%E8%BF%81%E7%A7%BB%E5%8F%B2/" title="我的 AI 编辑器迁移史"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-16</div><div class="info-item-2">我的 AI 编辑器迁移史</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者自 2023 年起使用 AI 编辑器的个人经历与感受。从 ChatGPT 的爆火开始，作者尝试了微软 Copilot、阿里通义灵码、Aider 等工具，并描述了代码补全、自然语言生成代码等功能的演进。2025 年，作者引入 DeepSeek API 与本地部署的 Ollama 提升编程体验，同时尝试写博客并最终选择 Trae 作为主力编辑器。文章还提及了 Trae 的 SOLO 模式、已合并的 iFlow CLI 等创新工具，对比了它们的稳定性、免费程度与使用体验，分享了配置过程中的困难与个人偏好，展现了 AI 编辑器从简单补全到智能工具调用的发展历程。</div></div></div></a><a class="pagination-related" href="/2026/05/11/%E9%82%AE%E7%AE%B1%E5%92%8C%E5%BE%AE%E4%BF%A1%E7%9A%84%E5%AF%B9%E6%AF%94/" title="邮箱和微信的对比"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-11</div><div class="info-item-2">邮箱和微信的对比</div></div><div class="info-2"><div class="info-item-1">本文探讨了邮箱与微信作为工作沟通工具的优缺点。文章指出，邮箱具备法律证据效力、正式性和可追溯性，但缺乏即时性，且多设备同步存在 IDLE 技术限制，导致消息推送延迟；微信即时性强、门槛低，但功能臃肿、隐私边界模糊，且碎片化沟通难以形成严谨证据链。作者认为两派观点各有偏颇，工具选择受制于职场环境与用户需求，理想方案是依据场景组合使用，但现实中难以实现。文章旨在为在两者间摇摆的用户提供参考。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">梁栋烨</div><div class="author-info-description">存粹是可贵的东西。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/bllyds999/"><i class="fab fa-github"></i><span>Follow</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/3632318820387151" target="_blank" title="哔哩哔哩"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a><a class="social-icon" href="https://www.douyin.com/user/MS4wLjABAAAA39yMS0wkydZ8LqO5T4bvq_OLr_2gVInpZM5OZ5f_LwDCx2DOWkORkzoMrso0qAbX?from_tab_name=main" target="_blank" title="抖音"><i class="fab fa-tiktok"></i></a><a class="social-icon" href="https://qm.qq.com/q/yFLrQDZHoW" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:contact@090909.top" target="_blank" title="电子邮箱"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">新一年，新纯粹；新执着，新的爱。</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本"><img src="/assets/images/cover/code.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="新的图片传输脚本"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本">新的图片传输脚本</a><time datetime="2026-12-09T04:42:52.000Z" title="发表于 2026-12-09 12:42:52">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="整理一些老文章"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章">整理一些老文章</a><time datetime="2026-12-08T13:58:51.000Z" title="发表于 2026-12-08 21:58:51">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="小房子和老房子"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子">小房子和老房子</a><time datetime="2026-12-08T13:12:36.000Z" title="发表于 2026-12-08 21:12:36">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="独立博客圈的未来"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来">独立博客圈的未来</a><time datetime="2026-12-08T04:01:07.000Z" title="发表于 2026-12-08 12:01:07">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="跑了好几趟厕所"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所">跑了好几趟厕所</a><time datetime="2026-12-08T03:22:42.000Z" title="发表于 2026-12-08 11:22:42">2026-12-08</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/assets/images/cover/history.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 梁栋烨</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div><div class="footer_custom_text"><a href="/sitemap.xml">网站地图</a> <a href="/atom.xml">订阅</a> <a href="javascript:stroll()">闲逛</a> <a href="javascript:blindbox()">盲盒</a> <a href="mailto:subscribe@090909.top">邮件推送</a> <br> <div id="friends"></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><script src="/js/tw_cn.js?v=5.5.5"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/assets/js/stroll.js"></script><script src="/assets/js/blindbox.js"></script><script src="/assets/js/friends.js"></script><script src="/assets/js/routing.js"></script><script src="/assets/js/fix.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://statistics.090909.top/script.js', {
+      'data-website-id': 'c6e39aa4-681a-4d9a-ba89-33415a3ba7ca',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}&path=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://statistics.090909.top/api/websites/c6e39aa4-681a-4d9a-ba89-33415a3ba7ca/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews) {
+            pagePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors) {
+            siteUV.textContent = typeof data.visitors.value !== 'undefined' ? data.visitors.value : data.visitors
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews) {
+            sitePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>

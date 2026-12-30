@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Brave 在 macOS 下出问题 | 他说</title><meta name="author" content="梁栋烨"><meta name="copyright" content="梁栋烨"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本文介绍了 Brave 浏览器在 macOS 15 系统下的 MacBook Air M4 上出现的一个显示问题。当用户访问其他网站时，浏览器界面中会无故出现一条与浏览器配色一致的水平横杠，且刷新页面后横杠暂时消失，但重新访问同一网站或打开新页面时横杠会再次出现。解决该问题的方法非常简单：彻底关闭正在运行的 Brave 浏览器，然后通过指定链接下载上一个版本的 Brave 安装包，重新运行覆盖安装">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Brave 在 macOS 下出问题">
+<meta property="og:url" content="https://090909.top/2026/06/09/Brave-%E5%9C%A8-macOS-%E4%B8%8B%E5%87%BA%E9%97%AE%E9%A2%98/index.html">
+<meta property="og:site_name" content="他说">
+<meta property="og:description" content="本文介绍了 Brave 浏览器在 macOS 15 系统下的 MacBook Air M4 上出现的一个显示问题。当用户访问其他网站时，浏览器界面中会无故出现一条与浏览器配色一致的水平横杠，且刷新页面后横杠暂时消失，但重新访问同一网站或打开新页面时横杠会再次出现。解决该问题的方法非常简单：彻底关闭正在运行的 Brave 浏览器，然后通过指定链接下载上一个版本的 Brave 安装包，重新运行覆盖安装">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://090909.top/assets/images/cover/other.webp">
+<meta property="article:published_time" content="2026-06-09T06:49:46.000Z">
+<meta property="article:modified_time" content="2026-12-08T13:52:23.000Z">
+<meta property="article:author" content="梁栋烨">
+<meta property="article:tag" content="Brave 浏览器">
+<meta property="article:tag" content="macOS">
+<meta property="article:tag" content="使用体验">
+<meta property="article:tag" content="系统错误">
+<meta property="article:tag" content="覆盖安装">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://090909.top/assets/images/cover/other.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Brave 在 macOS 下出问题",
+  "url": "https://090909.top/2026/06/09/Brave-%E5%9C%A8-macOS-%E4%B8%8B%E5%87%BA%E9%97%AE%E9%A2%98/",
+  "image": "https://090909.top/assets/images/cover/other.webp",
+  "datePublished": "2026-06-09T06:49:46.000Z",
+  "dateModified": "2026-12-08T13:52:23.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "梁栋烨",
+      "url": "https://090909.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/assets/images/logo.ico"><link rel="canonical" href="https://090909.top/2026/06/09/Brave-%E5%9C%A8-macOS-%E4%B8%8B%E5%87%BA%E9%97%AE%E9%A2%98/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="manifest" href="/assets/pwa/manifest.json"/><link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo.ico"/><link rel="mask-icon" href="/assets/images/logo.ico" color="#5bbad5"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Brave 在 macOS 下出问题',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/pagination.css"><link rel="stylesheet" href="/assets/css/svg.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="他说" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/assets/images/cover/other.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">他说</span></a><a class="nav-page-title" href="/"><span class="site-name">Brave 在 macOS 下出问题</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Brave 在 macOS 下出问题<a class="post-edit-link" href="trae-cn://file/Users/liangdongye/Documents/bllyds999.github.io/source/_posts/Brave-在-macOS-下出问题.md" title="编辑" target="_blank"><i class="fas fa-pencil-alt"></i></a></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-06-09T06:49:46.000Z" title="发表于 2026-06-09 14:49:46">2026-06-09</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-08T13:52:23.000Z" title="更新于 2026-12-08 21:52:23">2026-12-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E6%9D%82%E8%B0%88%E5%B0%8F%E7%AB%99/">梁栋烨的杂谈小站</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">678</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>1分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;该文章距今发布已过&quot;,&quot;messageNext&quot;:&quot;天，内容可能已不再适用！&quot;,&quot;postUpdate&quot;:&quot;2026-12-08 21:52:23&quot;}" hidden></div><p>我的 Brave 浏览器最近升级到了最新版本，但在 macOS 系统下却出现了一个令人困扰的问题。我目前使用的电脑是 MacBook Air M4，系统版本为 macOS 15，这套软硬件组合在用户群体中非常普遍，可以说是最为标准的配置之一。然而就在这样一套毫无特殊性的环境下，问题却出现了：每当我访问其它网站时，浏览器界面中会莫名其妙地多出一条横杠，而且这条横杠的颜色与浏览器自身的配色方案完全一致，看起来就像是界面本身的一部分。</p>
+<p>关于这条横杠的具体尺寸，我无法确定它是否与地址栏的高度一致，因为当时我着急解决问题，没有来得及截图就匆忙更换了浏览器版本。不过有一点是可以确认的：每当我刷新当前页面之后，那条横杠会暂时消失，看起来问题似乎得到了解决。但只要我重新访问同一个网站，或者打开新的页面，那条横杠就会再次顽固地出现。说实话，我真的是一个非常不喜欢折腾的强迫症用户，正因如此我才会选择 macOS 和 MacBook Air。</p>
+<p>解决这个问题的办法其实非常简单，并不需要复杂的操作或者系统级的调整。你只需要彻底关闭目前正在运行的 Brave 浏览器，然后通过<a target="_blank" rel="noopener" href="https://release-assets.githubusercontent.com/github-production-release-asset/110178895/3514e3fa-3500-4e9e-b754-04c4f67cf68f?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-06-09T07:29:10Z&rscd=attachment;+filename=Brave-Browser-arm64.dmg&rsct=application/octet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-06-09T06:28:55Z&ske=2026-06-09T07:29:10Z&sks=b&skv=2018-11-09&sig=7Cz8Xr/H+JFfohPiMXzqJGqCmVh06A3F/KU1t06NoEU=&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc4MDk5MTE0NSwibmJmIjoxNzgwOTg3NTQ1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.2bJ1cAehcERx6Vuhlfwk3AmY6YUUGlmea7NOiPbYO9s&response-content-disposition=attachment;%20filename=Brave-Browser-arm64.dmg&response-content-type=application/octet-stream">这个链接</a>下载上一个版本的 Brave 安装包，重新运行安装程序覆盖一次当前的 Brave 浏览器即可。完成覆盖安装后，我之前所描述的所有问题——包括那条诡异的横杠、刷新后消失又重新出现的行为，都会一并得到解决，不需要再进行任何额外的设置或清理操作。</p>
+<p>如果你像我一样把版本换成了旧版本，并且你还提交过反馈给当前版本，换算下来可能需要等到下下个版本发布时才能收到正式的回应和修复。在此期间，你可能无法找到其他有效的解决办法，因为覆盖安装上一个版本已经是目前最为直接且可行的方案了。至于这条横杠问题是否只存在于 Brave 浏览器中，我并不确定，但有一点我可以肯定：Brave 官方的开发或测试团队看到了这篇文章，希望他们能够在后续版本中彻底修复这个问题。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://090909.top">梁栋烨</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://090909.top/2026/06/09/Brave-%E5%9C%A8-macOS-%E4%B8%8B%E5%87%BA%E9%97%AE%E9%A2%98/">https://090909.top/2026/06/09/Brave-%E5%9C%A8-macOS-%E4%B8%8B%E5%87%BA%E9%97%AE%E9%A2%98/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://090909.top" target="_blank">他说</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E4%BD%BF%E7%94%A8%E4%BD%93%E9%AA%8C/">使用体验</a><a class="post-meta__tags" href="/tags/Brave-%E6%B5%8F%E8%A7%88%E5%99%A8/">Brave 浏览器</a><a class="post-meta__tags" href="/tags/macOS/">macOS</a><a class="post-meta__tags" href="/tags/%E7%B3%BB%E7%BB%9F%E9%94%99%E8%AF%AF/">系统错误</a><a class="post-meta__tags" href="/tags/%E8%A6%86%E7%9B%96%E5%AE%89%E8%A3%85/">覆盖安装</a></div><div class="post-share"><div class="social-share" data-image="/assets/images/cover/other.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/06/09/%E8%A2%AB%E6%B4%BB%E5%8A%A8%E7%9F%AD%E4%BF%A1%E5%90%93%E5%93%AD%E4%BA%86/" title="被活动短信吓哭了"><img class="cover" src="/assets/images/illustrations/guangzhou-2.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">被活动短信吓哭了</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在活动行平台预订了 1 场 MongoDB 活动免费票后，因家人生病而取消订单，却意外收到合作方“卓锐卓越”发来的座位确认短信，引发恐慌的经历。作者发现后台票券页面显示“已取消”，邮箱中也无入场凭证，确认系统存在错误。文章由此反思活动行报名系统的逻辑缺陷：已取消用户仍收到确认信息，若涉及付费活动，此类错误可能导致用户无法退票或错过活动而造成经济损失。作者强调，尽管本次活动免费未造成实际损失，但系统的不严谨破坏了信任，并决定今后优先参加本地线下活动，避免因系统问题带来的心理负担。本文以个人遭遇为案例，揭示了在线活动平台在订单状态同步与通知机制上的严重漏洞，呼吁平台提升系统稳定性和用户体验。</div></div></div></a><a class="pagination-related" href="/2026/06/09/RSSHub-%E8%AE%A2%E9%98%85%E6%8A%98%E8%85%BE%E5%AE%9E%E5%BD%95/" title="RSSHub 订阅折腾实录"><img class="cover" src="/assets/images/cover/code.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">RSSHub 订阅折腾实录</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者使用 NetNewsWire 这款 macOS 上的 RSS 阅读器，重新获得了对阅读内容的掌控感，能够自由订阅个人博客并针对特定源设置系统通知。文章描述了 RSS 阅读带来的独特孤独体验，并由此引出著名的开源项目 RSSHub，它可以将不支持 RSS 的网站转换为标准订阅源。作者利用闲置的树莓派，通过 Docker 和一份 Docker Compose 配置文件轻松部署了 RSSHub 实例，其中包含无头浏览器、RSSHub 和 Redis 三个服务，并给出了安全建议，如关闭非必要服务的端口映射以减少攻击面。文章还详细说明了如何订阅 B 站 UP 主：通过浏览器开发者工具获取登录后的 Cookie 中的 SESSDATA 键值对，将其配置为环境变量，并添加对应 UID，即可生成独立的 RSS 订阅链接。最后，针对首次访问正常但后续出现 412 状态码的问题，指出需补充完整 Cookie 而非仅 SESSDATA 来解决。整体而言，本文是一份实用性强的 RSSHub 部署与 B 站内容订阅指南。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/07/01/%E6%89%80%E4%BB%A5%EF%BC%8C%E6%88%91%E6%94%BE%E5%BC%83%E4%BA%86-Brave/" title="所以，我放弃了 Brave"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">所以，我放弃了 Brave</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者放弃使用 Brave 浏览器的缓慢心路历程及其后续的浏览器选择困境。文章起因于一次字体设置的意外损坏，作者在尝试修复时发现 Brave 的封闭性导致无法像 Google Chrome 那样轻松重置，从而引发了对这款曾陪伴创业、熬夜、焦虑的“老朋友”的失落感。随后作者在 AI 的建议下逐一评估 Firefox、Google Chrome、Microsoft Edge、Safari 以及开源 Chromium，却因对 Mozilla 界面的厌倦、对 Google 庞大监控的反感、对 Edge 强制升级的厌恶而无法接受，Safari 虽界面干净但缺失自动填充等习惯功能，Chromium 则缺乏生活痕迹。作者以“巨蟒吞狮”的比喻反思自身因缺乏勇气而困守舒适区，最终在朋友博客的评论区发现仅剩机械的爬虫记录，并深刻质疑自己过往的“挣脱”实则是“逃窜”，暴露出对热爱与自我证明的深层迷茫。</div></div></div></a><a class="pagination-related" href="/2026/11/20/MuMu-%E6%A8%A1%E6%8B%9F%E5%99%A8%E6%AC%A0%E8%B4%B9%E4%BA%86/" title="MuMu 模拟器欠费了"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-20</div><div class="info-item-2">MuMu 模拟器欠费了</div></div><div class="info-2"><div class="info-item-1">本文描述了作者在日常游戏过程中遇到的一个技术困境，以及随之而来的解决方案探索。作者由于作息不规律，通常在下午才醒来，因此在刷完牙后，第一项任务就是完成游戏的每日任务。为了运行游戏，作者使用了 MuMu 模拟器。然而，在启动模拟器时，作者意外地收到了一个会员过期并需要续费的提示。作者对此感到非常困惑和不解，因为他坚信这款软件是免费的，并且从未为它充值过任何费用。他观察到其他博主也使用这款模拟器，因此对这种收费模式的差异表示质疑。最终，作者决定放弃使用这款付费的模拟器软件，转而寻找替代方案。他计划尝试一个开源项目，该项目专门设计用于在 Mac 操作系统上运行安卓应用程序，希望通过这种方式来解决游戏运行的需求。</div></div></div></a><a class="pagination-related" href="/2026/07/03/%E5%86%8D%E5%AE%A1%E8%A7%86-Windows-%E8%AE%BE%E8%AE%A1/" title="再审视 Windows 设计"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-03</div><div class="info-item-2">再审视 Windows 设计</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者从 Windows 10 升级到 Windows 11 后遭遇的系统卡顿、任务栏卡死、资源管理器无响应等问题，以及强制合并的任务栏图标对多任务操作的负面影响。即便后来换用性能强大的游戏本，作者仍倾向于使用 Windows 10 或 Linux，但 Linux 的驱动折腾和命令行依赖又让他返回 Windows 10。最终作者转向 macOS，才找到了稳定、安静的体验。文章重点分析了 Windows 系统中锁屏、搜索、小组件等界面内嵌的广告，指出操作系统作为基础软件不应成为广告分发渠道，这种设计对用户是一种冒犯和侵入。作者对比了 UNIX 系统“没有消息就是好消息”的哲学，认为 macOS 和 Linux 提供了干净、克制的数字环境，而 Windows 用户却需要主动关闭广告。最后作者提到，唯一能接受的是开源软件中克制的捐赠提示。文章反思了用户对系统广告的习以为常，并强调了操作系统纯净性的重要性。</div></div></div></a><a class="pagination-related" href="/2026/09/05/CrossOver-%E7%9A%84%E8%A1%A8%E7%8E%B0%E8%AE%A9%E6%88%91%E9%9C%87%E6%83%8A/" title="CrossOver 的表现让我震惊"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-05</div><div class="info-item-2">CrossOver 的表现让我震惊</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在 macOS 上从折腾 GPTK 转投 CrossOver 的实际体验。作者原本对 Wine 图形化客户端印象不佳，且不打算使用付费软件，但发现 Homebrew 上的 CrossOver 包竟是商业试用版。本着尝试的心态，作者将其容器目录迁移至 U 盘以节省 MacBook 存储空间，并通过简单的点击操作安装 Steam 与 Epic 客户端，认为下载过程透明且会显示兼容性星数。实际运行《P5R》和《P3R》时，游戏整体流畅，仅存在触控板镜头移动问题，中文显示无乱码，退出游戏后进程也能完全关闭。文章对比了普通 Wine 客户端，肯定了 CrossOver 在易用性、信息透明度和运行稳定性上的优势，最终作者删除 Heroic，留用 CrossOver。</div></div></div></a><a class="pagination-related" href="/2026/09/02/macOS-%E5%BF%85%E7%8E%A9%E4%B9%8B%E9%BC%A0%E6%A0%87%E6%8C%87%E9%92%88/" title="macOS 必玩之鼠标指针"><img class="cover" src="/assets/images/illustrations/other-8.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-02</div><div class="info-item-2">macOS 必玩之鼠标指针</div></div><div class="info-2"><div class="info-item-1">本文介绍了在 macOS 上实现个性化桌面主题的方法，重点聚焦于鼠标指针的更换。作者指出 macOS 用户桌面风格普遍千篇一律，并分享了自己从 Linux 转向 macOS 后对美化工具的需求。文章提到经典的 Mousecape 软件因停止维护而无法在高版本系统上使用，随后发现并推荐了其重写版本 Mousecape Swift。该软件由 Swift 语言原生编写，兼容性出色，且内置 Windows 格式转换功能，无需额外配置 Python 库。作者还提供了仓库链接，并展示了最终的美化效果，为追求个性化桌面的 macOS 用户提供了实用参考。</div></div></div></a><a class="pagination-related" href="/2026/11/26/%E5%AE%89%E5%8D%93%E7%BB%99-Mac-%E4%BC%A0%E7%85%A7%E7%89%87%E8%B8%A9%E5%9D%91/" title="安卓给 Mac 传照片踩坑"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-26</div><div class="info-item-2">安卓给 Mac 传照片踩坑</div></div><div class="info-2"><div class="info-item-1">本文描述了作者在使用 Android 手机和 Mac 电脑进行图片传输时遇到的技术问题、系统设计缺陷以及个人使用体验。首先，作者遇到了安卓相册自动生成的、模糊的缩略图缓存问题，并对这种存储方式提出了强烈的批评。他认为，将缩略图存储在文件系统（如 .thumbnails/ 目录）中是一种低效且浪费存储空间的行为，尤其考虑到现代手机处理器（如骁龙 800）的性能，相册软件应该采用更集中、更高效的数据库管理方式。其次，作者对比了数据线传输和使用 Tailscale Taildrop 的体验。他指出，尽管 Taildrop 提供了便利，但安卓相册为了保护隐私，默认会抹除图片自带的 EXIF 信息（包括位置信息、时间信息等），这使得图片在电脑上失去了原始的拍摄信息。作者认为这种信息丢失是软件设计上的一个缺陷。最终，作者选择了使用数据线进行图片传输，因为这种简朴的方法能够确保图片不被抹除原始信息，并且提供了 Mac 插口直接为手机充电的便利性。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">梁栋烨</div><div class="author-info-description">存粹是可贵的东西。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/bllyds999/"><i class="fab fa-github"></i><span>Follow</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/3632318820387151" target="_blank" title="哔哩哔哩"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a><a class="social-icon" href="https://www.douyin.com/user/MS4wLjABAAAA39yMS0wkydZ8LqO5T4bvq_OLr_2gVInpZM5OZ5f_LwDCx2DOWkORkzoMrso0qAbX?from_tab_name=main" target="_blank" title="抖音"><i class="fab fa-tiktok"></i></a><a class="social-icon" href="https://qm.qq.com/q/yFLrQDZHoW" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:contact@090909.top" target="_blank" title="电子邮箱"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">新一年，新纯粹；新执着，新的爱。</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本"><img src="/assets/images/cover/code.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="新的图片传输脚本"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本">新的图片传输脚本</a><time datetime="2026-12-09T04:42:52.000Z" title="发表于 2026-12-09 12:42:52">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="整理一些老文章"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章">整理一些老文章</a><time datetime="2026-12-08T13:58:51.000Z" title="发表于 2026-12-08 21:58:51">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="小房子和老房子"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子">小房子和老房子</a><time datetime="2026-12-08T13:12:36.000Z" title="发表于 2026-12-08 21:12:36">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="独立博客圈的未来"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来">独立博客圈的未来</a><time datetime="2026-12-08T04:01:07.000Z" title="发表于 2026-12-08 12:01:07">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="跑了好几趟厕所"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所">跑了好几趟厕所</a><time datetime="2026-12-08T03:22:42.000Z" title="发表于 2026-12-08 11:22:42">2026-12-08</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/assets/images/cover/other.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 梁栋烨</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div><div class="footer_custom_text"><a href="/sitemap.xml">网站地图</a> <a href="/atom.xml">订阅</a> <a href="javascript:stroll()">闲逛</a> <a href="javascript:blindbox()">盲盒</a> <a href="mailto:subscribe@090909.top">邮件推送</a> <br> <div id="friends"></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><script src="/js/tw_cn.js?v=5.5.5"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/assets/js/stroll.js"></script><script src="/assets/js/blindbox.js"></script><script src="/assets/js/friends.js"></script><script src="/assets/js/routing.js"></script><script src="/assets/js/fix.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://statistics.090909.top/script.js', {
+      'data-website-id': 'c6e39aa4-681a-4d9a-ba89-33415a3ba7ca',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}&path=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://statistics.090909.top/api/websites/c6e39aa4-681a-4d9a-ba89-33415a3ba7ca/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews) {
+            pagePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors) {
+            siteUV.textContent = typeof data.visitors.value !== 'undefined' ? data.visitors.value : data.visitors
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews) {
+            sitePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>

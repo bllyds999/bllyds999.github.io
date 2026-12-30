@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>关于 AI 文章识别的看法 | 他说</title><meta name="author" content="梁栋烨"><meta name="copyright" content="梁栋烨"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本文介绍了对 AI 文章检测工具的深入分析与批判。文章指出，此类工具的核心原理是让 AI 判断文本是否具有“AI 味”，但这种做法存在根本性矛盾：让一个概率模型去识别何为“莫名其妙”，如同请狐狸看鸡窝。作者对比了绘画 AI 检测的早期有效性，指出其基于 AI 模仿人类新手错误，随着技术进步逐渐失效，而文字检测则更难固定规则。文章进一步揭示，人类写作本身存在大量套路化表达，如公文、营销号文案，这些正">
+<meta property="og:type" content="article">
+<meta property="og:title" content="关于 AI 文章识别的看法">
+<meta property="og:url" content="https://090909.top/2026/06/07/%E5%85%B3%E4%BA%8E-AI-%E6%96%87%E7%AB%A0%E8%AF%86%E5%88%AB%E7%9A%84%E7%9C%8B%E6%B3%95/index.html">
+<meta property="og:site_name" content="他说">
+<meta property="og:description" content="本文介绍了对 AI 文章检测工具的深入分析与批判。文章指出，此类工具的核心原理是让 AI 判断文本是否具有“AI 味”，但这种做法存在根本性矛盾：让一个概率模型去识别何为“莫名其妙”，如同请狐狸看鸡窝。作者对比了绘画 AI 检测的早期有效性，指出其基于 AI 模仿人类新手错误，随着技术进步逐渐失效，而文字检测则更难固定规则。文章进一步揭示，人类写作本身存在大量套路化表达，如公文、营销号文案，这些正">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://090909.top/assets/images/cover/other.webp">
+<meta property="article:published_time" content="2026-06-07T04:54:49.000Z">
+<meta property="article:modified_time" content="2026-12-08T13:53:24.000Z">
+<meta property="article:author" content="梁栋烨">
+<meta property="article:tag" content="AI 检测">
+<meta property="article:tag" content="写作风格">
+<meta property="article:tag" content="大语言模型">
+<meta property="article:tag" content="技术讨论">
+<meta property="article:tag" content="文章识别">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://090909.top/assets/images/cover/other.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "关于 AI 文章识别的看法",
+  "url": "https://090909.top/2026/06/07/%E5%85%B3%E4%BA%8E-AI-%E6%96%87%E7%AB%A0%E8%AF%86%E5%88%AB%E7%9A%84%E7%9C%8B%E6%B3%95/",
+  "image": "https://090909.top/assets/images/cover/other.webp",
+  "datePublished": "2026-06-07T04:54:49.000Z",
+  "dateModified": "2026-12-08T13:53:24.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "梁栋烨",
+      "url": "https://090909.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/assets/images/logo.ico"><link rel="canonical" href="https://090909.top/2026/06/07/%E5%85%B3%E4%BA%8E-AI-%E6%96%87%E7%AB%A0%E8%AF%86%E5%88%AB%E7%9A%84%E7%9C%8B%E6%B3%95/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="manifest" href="/assets/pwa/manifest.json"/><link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo.ico"/><link rel="mask-icon" href="/assets/images/logo.ico" color="#5bbad5"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '关于 AI 文章识别的看法',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/pagination.css"><link rel="stylesheet" href="/assets/css/svg.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="他说" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/assets/images/cover/other.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">他说</span></a><a class="nav-page-title" href="/"><span class="site-name">关于 AI 文章识别的看法</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">关于 AI 文章识别的看法<a class="post-edit-link" href="trae-cn://file/Users/liangdongye/Documents/bllyds999.github.io/source/_posts/关于-AI-文章识别的看法.md" title="编辑" target="_blank"><i class="fas fa-pencil-alt"></i></a></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-06-07T04:54:49.000Z" title="发表于 2026-06-07 12:54:49">2026-06-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-08T13:53:24.000Z" title="更新于 2026-12-08 21:53:24">2026-12-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E6%9D%82%E8%B0%88%E5%B0%8F%E7%AB%99/">梁栋烨的杂谈小站</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2.3k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;该文章距今发布已过&quot;,&quot;messageNext&quot;:&quot;天，内容可能已不再适用！&quot;,&quot;postUpdate&quot;:&quot;2026-12-08 21:53:24&quot;}" hidden></div><p>前段时间在张洪博客抢沙发的时候，看到这样一篇文章。张洪分享了一个 AI 文章辨别工具。这类工具的核心原理就是让 AI 判断文章是否有 AI 味，比如一些莫名其妙的语句，但我是觉得这种工具蛮好笑的。点进去一看，说得煞有介事：什么检测“逻辑跳跃”“情感缺失”“句式异常规整”，还附了一张测试截图，红红绿绿地标注 AI 浓度。可我一琢磨，这不就是让 AI 去抓另一篇 AI 写的文章里那股“电子味儿”吗？连“莫名其妙的语句”这种描述本身就很主观，你让一个本身就是概率模型的工具去判断什么算“莫名其妙”，这简直像请狐狸看鸡窝——怎么看都带着偏见。更别说，不同 AI 写得千差万别，有的刻意模仿人类口吻，有的连标点符号都乱用，哪来的统一“AI 味”？这种检测工具，出发点就透着一种幽默感。</p>
+<p>不同于绘画的 AI 辨别工具，早期的 SD 的辨别工具是真的可以找到多的那一根手指在哪。可这背后有个吊诡的逻辑：那些“画不好手”的图，原本就是人类新手画师传上来的作品，后来又被抓去当训练数据喂给 AI。换句话说，AI 不是凭空长出第六根手指，而是学会了人类新手常犯的错误。检测器能揪出来的，恰恰是 AI 从人类那里学来的“笨拙”。而真正成熟的画师，画手时讲究结构、透视和光影过渡，AI 反倒不容易学得四不像。所以早期绘画检测的有效，其实是建立在“AI 还在模仿低水平人类”这个阶段上的。等 AI 进步到能画对五根手指、甚至能画出骨骼结构时，检测器就开始失灵了。你看，连“多一根手指”这种物理硬伤，都可以通过训练数据的变化被消化掉，那文字这种完全虚拟的符号系统，又怎么可能被一套固定规则永远锁死呢？</p>
+<p>文字不一样，几千字里来来去去都是那几十种排列组合。现在的 AI 工具检查方式越来越严格，甚至连本来没什么语病的文章也被说是 AI。但你不可否认的是，有的人天生就是那类 AI 文风的生产对象，因为 AI 学的他们。汉字常用的大概就三千多个，一篇几千字的文章翻来覆去就是那些词汇和句式在组合。问题是，人类写作本身就有大量套路化的表达——比如“值得注意的是”、“不可否认”、“换言之”、“综上所述”，这些东西既可以是人类论文里的过渡句，也可以是 AI 生成的模板痕迹。检测工具为了不漏报，只能不断收紧标准，结果就是连一篇自然流畅的人类文章，只要结构太工整、转折太标准，就可能被判成 AI。更讽刺的是，有些人写作风格天生就像“AI 学的那个对象”。比如体制内的公文写手，常年写“进一步提高……强化……落实……”；比如营销号的文案，动不动“震惊！”“万万没想到！”。AI 学的就是这些人的东西，那他们的文章被误判成 AI，到底算检测器错了，还是算他们把自己活成了 AI 的教材？</p>
+<p>早期百家号的那些营销号，就是喜欢说一些莫名其妙的东西绕来绕去。但是你能说这玩意是 AI 写的吗？不是的，那时候连文本生成式 AI 的影子都没看到。这类 AI 工具，本质上还是一种查重原理的工具。记得十年前的营销号文章吗？“小编今天给大家讲一个故事，这个故事发生在很久很久以前，有多久呢？久到小编自己也记不清了，但是这不重要，重要的是故事里的道理……”。通篇废话绕圈子，一个观点翻来覆去说三遍，句式和用词极其固定。你现在拿 AI 检测器去扫，大概率会标红一大片。可那会儿 ChatGPT 3 都还没出生，文章全是真人小编用键盘一个字一个字敲出来的，只不过他们被流量机制训练成了复读机。这暴露了一个本质问题：所谓“AI 检测”，和查重系统看你和知网数据库里哪句话长得像，逻辑上异曲同工。查重是跟已有文本比，AI 检测是跟“常见的机器写作模式”比，但两者都不关心文章是不是人写的。只要你的表达方式撞上了某个统计上的“模板”，你就活该被误伤。</p>
+<p>网上笑这个的很多，信这个的也很多。这种 AI 工具被拿去检查学生的毕业论文、博主的文案。最后呢？博主把那期视频的文案拿去给 AI 换了个文风，马上就不是了。那些学生最后用 AI 的论文，反而乱七八糟，没检测出来。你去短视频平台搜“AI 检测”，一半人在教你怎么用工具，另一半人在发翻车现场。有个人把自己同学的原创毕业论文扔进检测器，显示 80% 概率；他不服气，把同一篇文案用 ChatGPT 同义改写了一遍，再测——概率降到 12%。原封不动的反被认定是 AI，机器洗过的反而像人写的，这本身就已经构成了对这个工具的终极嘲讽。大学里更荒诞：导师拿检测器筛毕业论文，有学生熬夜自己写了两周，被判 AI 超标，差点延毕；隔壁寝室花十分钟用 AI 生成全文，再手动打乱几个句子、塞两处语病进去，检测器反而放行了。你以为检测器在抓 AI，其实它在奖励写得烂、写得乱、写得不像模板。那这到底是在防学术不端，还是在逼所有人把文章写成车祸现场？</p>
+<p>就连现在我们对 AI 文风是否是固定逻辑都没搞清楚，有的人说 AI 的文风是平滑的，有可能是因为这个 AI 被喂的是科学论文；有人说 AI 的文风是突然跳跃的，这个 AI 被喂了小学生、中学生文章，这种事也并不奇怪。你要是找十篇不同领域的期刊论文来读，会发现理工科的写作像直线导轨，逻辑层层递进，毫无情绪波动；而人文学科的论文偶尔还会抖个机灵或抒情一句。这能说明理工科论文更像 AI 吗？不能，只能说明 AI 的训练语料里科学论文占了很大比重。反过来，你要是喂一个 AI 只喂贴吧体、微博热评和 B 站弹幕，它写出来的东西一定跳跃、省略、情绪化，甚至故意语序错乱。这时候检测器如果把它判成人类，那到底是因为它“像人”，还是因为它“像某个特定的人类群体”？学术界至今没有定论，因为所谓“AI 文风”根本就不是一个稳定特征，它随着训练数据和采样参数的变化而飘移。你今天训练的模型，和三个月后更新的模型，写同一个题目的风格可能判若两人。</p>
+<p>更何况，你们最后看看那些 AI 率为零的文章，那玩意真的还算是文章吗？越搞反而越想知网的论文查重。不过 AI 检测这玩意可能是免费的，而知网是付费的，但大学生为了毕业可能两个都上网花钱了，答案是被坑了。我现在养成一个习惯：看到有人说自己的文章“检测率 0%”，我就请他先把那篇文章发出来看看。不出意外的话，十篇里有八篇写得支离破碎——句子短促、逻辑断裂、标点滥用、前后观点自己跟自己打架。因为只有写得足够“不像正常人类连贯表达”，才能避开检测模型里那些关于“规整”、“流畅”、“逻辑衔接”的敏感特征。换句话说，你要想被判定为纯人类写作，就得故意把文章写烂。这跟知网查重异曲同工：知网逼你把长句拆短、把常见词换成同义词、把引用改成转述，最后写出来的东西像机器翻译的残次品；AI 检测逼你把通顺的文章搞乱、把逻辑打断、把过渡句删掉，最后交上去的“论文”连你自己都不想看第二遍。比起这个，我觉得当今媒体更需要一个语病检查器。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://090909.top">梁栋烨</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://090909.top/2026/06/07/%E5%85%B3%E4%BA%8E-AI-%E6%96%87%E7%AB%A0%E8%AF%86%E5%88%AB%E7%9A%84%E7%9C%8B%E6%B3%95/">https://090909.top/2026/06/07/%E5%85%B3%E4%BA%8E-AI-%E6%96%87%E7%AB%A0%E8%AF%86%E5%88%AB%E7%9A%84%E7%9C%8B%E6%B3%95/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://090909.top" target="_blank">他说</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%8A%80%E6%9C%AF%E8%AE%A8%E8%AE%BA/">技术讨论</a><a class="post-meta__tags" href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/">大语言模型</a><a class="post-meta__tags" href="/tags/AI-%E6%A3%80%E6%B5%8B/">AI 检测</a><a class="post-meta__tags" href="/tags/%E6%96%87%E7%AB%A0%E8%AF%86%E5%88%AB/">文章识别</a><a class="post-meta__tags" href="/tags/%E5%86%99%E4%BD%9C%E9%A3%8E%E6%A0%BC/">写作风格</a></div><div class="post-share"><div class="social-share" data-image="/assets/images/cover/other.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/06/07/Butterfly-%E9%85%8D%E7%BD%AE-Umami/" title="Butterfly 配置 Umami"><img class="cover" src="/assets/images/cover/code.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Butterfly 配置 Umami</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者因对不蒜子统计 API 的不稳定感到困扰，并在发现网站总浏览量接近两万后，对访客来源、设备类型等数据产生强烈好奇，最终决定部署开源网站分析工具 Umami 的过程。文章详细描述了 Umami 的部署步骤：首先通过 Vercel 官方链接一键克隆仓库，创建项目并配置 Neon 数据库实现自动集成注入环境变量 DATABASE_URL，其次绑定自定义域名或使用 Vercel 提供的二级域名，然后触发重新部署。部署完成后使用默认账号 admin 和密码 umami 登录，并立即修改密码并切换界面语言为简体中文。核心环节是将博客网站添加到 Umami 统计界面，通过修改 Hexo 主题配置文件（如 _config.butterfly.yml），将 enable 设为 true，填入 serverURL 和从 Umami 控制台获取的 website_id，并可按需关闭不蒜子以避免数据冗余。最终，Umami 能提供访客国家地区地图展示、页面停留时间、访客行为等详细分析，帮助作者根据数据优化写作方向。全文强调通过 Vercel 与 Neon 的深度集成，部署过程已极为简化，即使是技术基础薄弱的用户也可按步骤完成。</div></div></div></a><a class="pagination-related" href="/2026/06/07/QQ%EF%BC%8C%E4%B8%AD%E5%9B%BD%E4%BA%BA%E7%9A%84%E5%8F%88%E7%88%B1%E5%8F%88%E6%81%A8/" title="QQ，中国人的又爱又恨"><img class="cover" src="/assets/images/cover/other.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">QQ，中国人的又爱又恨</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者对 QQ 和微信两款社交软件的个人体验与对比反思。作者回忆了 2014 年至 2015 年用步步高学习平板使用 QQ 的简单年代，那时加好友只需 QQ 号、头像仅有几十个默认选项，却承载了最真诚的社交期待。小学班群在 QQ 上异常热闹，透明的社交距离和空间窥探感令人怀念。后来班群迁至微信，作者讨厌微信班群被家长刷屏、重要信息被淹没，且微信文件容易过期、清理缓存后无法打开，而 QQ 的群文件永久保存、远程协助等功能更适合办公。作者还提到加入多个技术群却难以融入，最终群消息全部静音。最后，初中班主任先解散了 QQ 同学群，毕业时又递给作者一张未参加合影的照片，令作者感到线上联系被切断、被排除在集体记忆之外。文章通过这些细节，揭示了 QQ 承载的“少年气”与微信带来的疏离感，以及数字时代社交与记忆管理的困境。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/08/07/%E8%81%8A%E4%B8%80%E4%B8%8B-TDM-%E6%98%AF%E4%BB%80%E4%B9%88/" title="聊一下 TDM 是什么"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-07</div><div class="info-item-2">聊一下 TDM 是什么</div></div><div class="info-2"><div class="info-item-1">本文介绍了 TDM（文本扩散模型）的概念与应用。文章从 AI 生图过程切入，类比 Stable Diffusion 将噪声逐步解析为图像，引出 TDM 将类似技术用于文本生成。TDM 不同于传统 LLM 逐字输出，而是直接生成字符范围，在约 20 步内逐步填充、修改直至文本合理，并能同时处理所有内容，避免遗忘问题。文章也指出其缺陷，如可能产生逻辑矛盾，并以“独生女文章出现哥哥”为例说明。此外，文中提到谷歌 DeepMind 开源的 DiffusionGemma 模型已可体验，但目前编程与聊天能力尚不完善。作者认为该领域研究较少但有前景，有望加速长文生成。</div></div></div></a><a class="pagination-related" href="/2026/10/02/%E6%8E%A2%E8%AE%A8-AI-%E7%9A%84%E6%80%A7%E5%88%AB%E9%97%AE%E9%A2%98/" title="探讨 AI 的性别问题"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-02</div><div class="info-item-2">探讨 AI 的性别问题</div></div><div class="info-2"><div class="info-item-1">本文描述了围绕人工智能模型 DeepSeek 性别争议的现象，并对这种争论进行了尖锐的批判。作者认为，将 AI 视为有性别的生物是荒谬的，因为 AI 本质上只是一个装在电脑中的信息云或神经网络演化的产品，它没有生理性器官，充其量只是一个“虚拟大脑”。作者指出，在没有给这团虚拟大脑装上物理身体的前提下，讨论其性别毫无意义。此外，文章还强调了当前大语言模型在上下文和记忆方面的局限性，指出模型缺乏长期记忆，使得用户的情感投入和性别争论都显得苍白无力。作者进一步分析，模型所展现出的“性别倾向”并非模型自身具备，而仅仅是背后训练数据和人类设计所吸收的性别语料和逆天网友的结果。最终，作者总结道，AI 只是一个技术产物，人类对其进行情感投射，最终不过是将其视为一个“话题”，其爱意和情感都无法被模型所“记住”。</div></div></div></a><a class="pagination-related" href="/2026/08/02/%E6%B2%A1%E6%9C%89%E6%B7%B1%E8%89%B2%E4%B9%9F%E4%B8%8D%E5%BF%85%E8%87%AA%E8%B4%A3/" title="没有深色也不必自责"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-02</div><div class="info-item-2">没有深色也不必自责</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在网站浅色与深色模式选择上的纠结与思考。作者发现，许多网站都提供模式切换功能，但自己因担心“吃亏”而犹豫是否开启深色模式。文章指出，所谓“模式自由”并非盲目跟随用户系统偏好，而应取决于网站的内容定位与设计初衷：若网站为深色量身打造，就应固定深色；若为浅色精心打磨，则保持浅色。最忌讳的是随系统自动跳变，导致观感混乱。同时，作者批评了强行切换模式后出现的色彩生硬、可读性下降等问题，并延伸到字体选择：不应滥用思源黑体等标准化字体，因为其冷静机械的质感会削弱文字的温度与趣味。文章呼吁网站运营者放过自己，保留专属的字体风格与稳定的视觉调性，才能维持网站独特的魅力。</div></div></div></a><a class="pagination-related" href="/2026/05/17/DeepSeek-TUI-%E5%88%9D%E5%B0%9D%E8%AF%95/" title="DeepSeek TUI 初尝试"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-17</div><div class="info-item-2">DeepSeek TUI 初尝试</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者作为 DeepSeek 忠实用户的长期使用体验与最新发现。作者最初被 DeepSeek 吸引，因其开源特性带来代码透明与掌控权，API 按量付费模式对个人开发者极为经济，相比 Claude Code 等按月订阅方案更为灵活。近期因 Trae 引入高价排队机制而放弃使用，转而重新关注 iFlow CLI 但渴望更优的开源替代品。在社交媒体上发现由非专业出身的开发者 Hunter Bown 创建的 DeepSeek TUI，这是一款开源社区出品的命令行 Agent 工具。安装通过 npm 一行命令完成，初始化界面支持语言选择与 API Key 输入，默认使用 DeepSeek V4 Pro 并自动根据任务切换至 V4 Flash 以节省成本。其左侧面板实时展示 AI 当前操作、错误信息及 Token 预估费用，透明化设计让用户清楚每一步进展。作者利用该工具解决了之前由同一模型在 iFlow CLI 中编写的有问题的 PJAX 友链代码，实现了“自己修复自己 Bug”的效果。最后作者计划用 DeepSeek TUI 基于 SMTP 和 RSS 为静态网站搭建文章更新邮件提醒功能，旨在提供更纯粹、不依赖第三方平台的订阅体验，并充分利用闲置的邮箱地址。全文展现了开源工具链的自由度与社区创新的价值。</div></div></div></a><a class="pagination-related" href="/2026/09/11/%E4%BB%8E-DeepSeek-%E6%8D%A2%E5%88%B0-Gemma/" title="从 DeepSeek 换到 Gemma"><img class="cover" src="/assets/images/cover/code.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-11</div><div class="info-item-2">从 DeepSeek 换到 Gemma</div></div><div class="info-2"><div class="info-item-1">本文描述了作者如何应对其 AI 写作工具链面临的成本和技术挑战，并成功完成了从外部 API 切换到本地化部署的流程。最初，作者使用 DeepSeek V4 Flash 运行 AI 脚本，用于文章的自动打标签和标题优化。然而，由于 DeepSeek V4 Pro 的取消以及 DeepSeek V4.1 Flash 价格的显著上涨（高峰期可达 1 元），作者无法继续依赖高成本的 API 服务来维持高频内容更新。因此，作者决定将整个工作流迁移到本地环境，使用 Ollama 在 MacBook 上部署大语言模型。为了充分利用 M 芯片的性能，作者必须选择带有 MLX 标识的优化模型。在尝试了通义千问后，作者选择了 Gemma4 模型（后缀为 e4b-mlx），因为它在总结和打标签任务中表现更高效，没有出现过度“思考”导致的 Token 浪费。通过这种本地化部署，作者不仅实现了 AI 任务的隐私保护，还显著降低了运营成本，成功地将文章的元数据处理任务交给了 Gemma4 完成。</div></div></div></a><a class="pagination-related" href="/2026/11/23/AI-%E5%86%99%E7%9A%84%E6%96%B0%E4%B8%BB%E9%A2%98/" title="AI 写的新主题"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-23</div><div class="info-item-2">AI 写的新主题</div></div><div class="info-2"><div class="info-item-1">本文描述了作者在面对长期使用 Butterfly 主题所产生的审美疲劳后，尝试更换网站主题的思考过程和最终决定。作者最初考虑利用 AI 技术，以《我的世界》国际版官方网站为参考对象，来修改和生成一个新的主题。通过 AI 尝试后，作者发现虽然生成的 Demo 效果不错，但它并非完美，而是残留了原主题的独特味道，导致了按钮等设计上的不统一。尽管新主题在视觉上有所提升，但作者考虑到当前网站已经稳定运行了超过 6 个月，访客反馈良好，且自己没有足够的时间投入到主题的深度修改中。因此，作者最终决定放弃大规模的重构，认为将时间用于游戏、学习等更重要的活动，而不是基础设施的折腾。此外，文章还探讨了 AI 创作的局限性，指出与人类不同，AI 无法承担责任，这使得作者对 AI 这种不可控的工具保持了审慎的态度。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">梁栋烨</div><div class="author-info-description">存粹是可贵的东西。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/bllyds999/"><i class="fab fa-github"></i><span>Follow</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/3632318820387151" target="_blank" title="哔哩哔哩"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a><a class="social-icon" href="https://www.douyin.com/user/MS4wLjABAAAA39yMS0wkydZ8LqO5T4bvq_OLr_2gVInpZM5OZ5f_LwDCx2DOWkORkzoMrso0qAbX?from_tab_name=main" target="_blank" title="抖音"><i class="fab fa-tiktok"></i></a><a class="social-icon" href="https://qm.qq.com/q/yFLrQDZHoW" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:contact@090909.top" target="_blank" title="电子邮箱"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">新一年，新纯粹；新执着，新的爱。</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本"><img src="/assets/images/cover/code.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="新的图片传输脚本"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本">新的图片传输脚本</a><time datetime="2026-12-09T04:42:52.000Z" title="发表于 2026-12-09 12:42:52">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="整理一些老文章"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章">整理一些老文章</a><time datetime="2026-12-08T13:58:51.000Z" title="发表于 2026-12-08 21:58:51">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="小房子和老房子"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子">小房子和老房子</a><time datetime="2026-12-08T13:12:36.000Z" title="发表于 2026-12-08 21:12:36">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="独立博客圈的未来"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来">独立博客圈的未来</a><time datetime="2026-12-08T04:01:07.000Z" title="发表于 2026-12-08 12:01:07">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="跑了好几趟厕所"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所">跑了好几趟厕所</a><time datetime="2026-12-08T03:22:42.000Z" title="发表于 2026-12-08 11:22:42">2026-12-08</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/assets/images/cover/other.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 梁栋烨</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div><div class="footer_custom_text"><a href="/sitemap.xml">网站地图</a> <a href="/atom.xml">订阅</a> <a href="javascript:stroll()">闲逛</a> <a href="javascript:blindbox()">盲盒</a> <a href="mailto:subscribe@090909.top">邮件推送</a> <br> <div id="friends"></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><script src="/js/tw_cn.js?v=5.5.5"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/assets/js/stroll.js"></script><script src="/assets/js/blindbox.js"></script><script src="/assets/js/friends.js"></script><script src="/assets/js/routing.js"></script><script src="/assets/js/fix.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://statistics.090909.top/script.js', {
+      'data-website-id': 'c6e39aa4-681a-4d9a-ba89-33415a3ba7ca',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}&path=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://statistics.090909.top/api/websites/c6e39aa4-681a-4d9a-ba89-33415a3ba7ca/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews) {
+            pagePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors) {
+            siteUV.textContent = typeof data.visitors.value !== 'undefined' ? data.visitors.value : data.visitors
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews) {
+            sitePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>遭遇了一场 Steam 骗局 | 他说</title><meta name="author" content="梁栋烨"><meta name="copyright" content="梁栋烨"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本文描述了作者在玩《泰拉瑞亚》时，通过 Steam 收到 1 位陌生人好友申请，随后被对方反复骚扰，要求提交个人支付记录以证明未购买其《Rust》游戏中的饰品。作者因正专注游戏而多次被打断，起初以为是普通咨询，后因对方威胁举报封号而引发冲突。作者拒绝提交隐私信息，并最终向 Steam 官方举报了对方。事后作者通过搜索发现，这其实是 1 种针对 Steam 用户的常见骗局，骗子利用类似话术和伪造截图">
+<meta property="og:type" content="article">
+<meta property="og:title" content="遭遇了一场 Steam 骗局">
+<meta property="og:url" content="https://090909.top/2026/06/01/%E9%81%AD%E9%81%87%E4%BA%86%E4%B8%80%E5%9C%BA-Steam-%E9%AA%97%E5%B1%80/index.html">
+<meta property="og:site_name" content="他说">
+<meta property="og:description" content="本文描述了作者在玩《泰拉瑞亚》时，通过 Steam 收到 1 位陌生人好友申请，随后被对方反复骚扰，要求提交个人支付记录以证明未购买其《Rust》游戏中的饰品。作者因正专注游戏而多次被打断，起初以为是普通咨询，后因对方威胁举报封号而引发冲突。作者拒绝提交隐私信息，并最终向 Steam 官方举报了对方。事后作者通过搜索发现，这其实是 1 种针对 Steam 用户的常见骗局，骗子利用类似话术和伪造截图">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://090909.top/assets/images/cover/other.webp">
+<meta property="article:published_time" content="2026-05-31T17:21:11.000Z">
+<meta property="article:modified_time" content="2026-12-08T13:53:24.000Z">
+<meta property="article:author" content="梁栋烨">
+<meta property="article:tag" content="Steam 客户端">
+<meta property="article:tag" content="Steam 骗局">
+<meta property="article:tag" content="个人经历">
+<meta property="article:tag" content="泰拉瑞亚">
+<meta property="article:tag" content="游戏体验">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://090909.top/assets/images/cover/other.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "遭遇了一场 Steam 骗局",
+  "url": "https://090909.top/2026/06/01/%E9%81%AD%E9%81%87%E4%BA%86%E4%B8%80%E5%9C%BA-Steam-%E9%AA%97%E5%B1%80/",
+  "image": "https://090909.top/assets/images/cover/other.webp",
+  "datePublished": "2026-05-31T17:21:11.000Z",
+  "dateModified": "2026-12-08T13:53:24.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "梁栋烨",
+      "url": "https://090909.top"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/assets/images/logo.ico"><link rel="canonical" href="https://090909.top/2026/06/01/%E9%81%AD%E9%81%87%E4%BA%86%E4%B8%80%E5%9C%BA-Steam-%E9%AA%97%E5%B1%80/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="manifest" href="/assets/pwa/manifest.json"/><link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo.ico"/><link rel="mask-icon" href="/assets/images/logo.ico" color="#5bbad5"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '遭遇了一场 Steam 骗局',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/pagination.css"><link rel="stylesheet" href="/assets/css/svg.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="他说" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/assets/images/cover/other.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">他说</span></a><a class="nav-page-title" href="/"><span class="site-name">遭遇了一场 Steam 骗局</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">遭遇了一场 Steam 骗局<a class="post-edit-link" href="trae-cn://file/Users/liangdongye/Documents/bllyds999.github.io/source/_posts/遭遇了一场-Steam-骗局.md" title="编辑" target="_blank"><i class="fas fa-pencil-alt"></i></a></h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-05-31T17:21:11.000Z" title="发表于 2026-06-01 01:21:11">2026-06-01</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-08T13:53:24.000Z" title="更新于 2026-12-08 21:53:24">2026-12-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E6%9D%82%E8%B0%88%E5%B0%8F%E7%AB%99/">梁栋烨的杂谈小站</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3.5k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;该文章距今发布已过&quot;,&quot;messageNext&quot;:&quot;天，内容可能已不再适用！&quot;,&quot;postUpdate&quot;:&quot;2026-12-08 21:53:24&quot;}" hidden></div><p>上个月 27 号的晚上，我原本打算舒舒服服地玩一会儿《泰拉瑞亚》，结果刚打开 Steam 就突然收到一条好友申请。我当时还以为是抖音上哪个朋友想邀请我一起玩，因为我的确在抖音上组建过一个《泰拉瑞亚》的联机群，平时也经常有群友加我好友。说实话，看到这条申请，我也没多想，随手就点了同意，心想无非是多一个一起打怪建房子的朋友罢了。至于对方到底是谁、从哪儿看到我的，我完全没往心里去，毕竟这种事情在游戏圈里太常见了。</p>
+<p>同意了对方的好友申请之后，我就合上笔记本去浴室洗澡了，想着洗完了再回来好好玩。等我洗完澡、擦干手坐回电脑前，正准备点进《泰拉瑞亚》的时候，发现电脑右上角弹出了一条新消息提示。我随手点开一看，居然就是刚才加我的那个人发来的。他说要问我一个“非常重要的问题”，我盯着屏幕看了好几秒，心里直犯嘀咕：能有多重要？难不成是要问我他是好友列表里的哪一个？前几天才有人刚问完，后面跟着的都是些鸡毛蒜皮的小事。</p>
+<p>我见对方发了那条消息之后就没了下文，等了一会儿也没回音，心想大概也就是个无聊的人，便懒得再搭理，直接打开《泰拉瑞亚》开始玩了。我的游戏进度正好刚进入肉山后，俗称“肉后”，一进游戏就触发了哥布林军队进攻的事件。为了避免这群小绿皮骚扰住在地面的 NPC 们，我操控角色爬上了自己事先搭建好的太空平台——那是我原本为了去空岛搭建的木平台，视野开阔又安全。站在平台上，我掏出武器就开始居高临下地清理哥布林，打得正爽。</p>
+<p>打得正爽的时候，屏幕角落又闪起了 Steam 的消息提示。我还以为是哪个《泰拉瑞亚》的好友找我联机或者借装备，随手切出去一看，结果发现发消息的还是那个人。这回他问了一句更莫名其妙的话：“你玩不玩Rust？”我当时正站在高空的狭窄平台上，四面都是哥布林法师和战士的围攻，稍微分心就可能掉下去摔个半死。你在这时候问我玩不玩 Rust？我火气“蹭”地一下就上来了。我最烦的就是被浪费时间，讨厌吴语涵就是因为她浪费我时间。</p>
+<p>我连那个游戏都没买过啊，甚至“Rust”这个名字我都只听说过用来指代那个系统编程语言。我还傻乎乎地以为对方是个程序员，在问我学不学 Rust 呢。结果他解释了半天我才明白，他说的是那个多人生存游戏《Rust》。我当时就无语了，直接回了一句“不玩”。你加我好友、问我重要问题，就是为了问我玩不玩某个游戏？我正在高空中一边躲哥布林投弹兵一边抡链锤呢，哪有闲工夫跟你聊这个。</p>
+<p>回完消息之后，对方又像上次一样沉默了，我也没再管他，切回游戏继续打哥布林。我这身装备是全套猩红套，虽然是肉后困难模式的难度，但因为开了旅行模式，防御和伤害都还算够看。我抡着一把链锤在哥布林群里横冲直撞，一下一个绿皮小兵，那叫一个爽快。正快乐割草、享受无双快感的时候，消息提示又响了。这回他问我：“你是不是买了我的饰品？”我看到这条消息的时候简直一头雾水，大哥，我不是刚说了我不玩 Rust 吗？</p>
+<p>我连那游戏里有没有饰品系统、饰品长什么样都不知道，怎么可能买你的东西？求求你了放过我吧，我还想在这边快乐割草啊！我这时候勉强还能沉得住气，深呼吸了几次，心平气和地回复他：“我真没买过你的饰品。”然后立刻切回游戏，继续清理剩下的哥布林。兵卒已经基本被我清光了，就剩下一个法师在天上飘着放紫色火球。这法师血量很厚的，我拿链锤抡了老久都没有死，简直不要太夸张！</p>
+<p>过了没一会儿，他又来找我了。这次他说得更加严重，说他举报了我，要求我提交 Steam 的支付记录，然后加他提供的那个图片里的人，再提交什么 Steam 反馈工单。我盯着这串操作流程，心里又气又好笑。我就回他：“哥们，我之前 GitHub 账号被封的时候，申诉了八百遍都没用，你居然还指望我能斗得过 Steam 客服？”GitHub 那经历给我留下了深深的心理阴影，申诉形同虚设，人工客服永远找不到。你让我去跟 Steam 客服掰扯？我不如直接认栽。</p>
+<p>而且，先不说你到底能不能斗得过 Steam 那套自动回复的客服系统，我现在手头还有一盘游戏正打到关键时刻呢。我《泰拉瑞亚》玩得正爽，我连药水都懒得喝，全靠操作硬扛。你这一趟一趟地来烦我，到底是为了什么？因为对方执意要我提交支付记录嘛，这玩意涉及隐私。我就耐着性子跟他解释：“哥们，我上个月、上上个月基本都在折腾 Linux 系统，连游戏都没碰过。我也就 5 月底才上来打了几天游戏，你说我买了你的饰品，时间线上对得起来吗？”</p>
+<p>对方听我这么说，非但没有退让，反而语气更强硬了：“如果你执意不交支付记录，那就等着封号吧！”我听完这话那叫一个气啊，什么叫“等着封号”？我明明什么都没干，就被你莫名其妙地扣上了“买了人家饰品不付钱”的帽子，你这边还没收到钱，转头就要举报我？我当时肯定是不交的，一来支付记录这种东西涉及太多个人隐私，二来我连到底该怎么找那些远古的支付凭证都不知道，你让我上哪儿弄去？</p>
+<p>过了没一会儿，对方又没了动静。我松了一口气，再次切回《泰拉瑞亚》。打完哥布林之后，正好空中开始刷新小白龙——那是肉后空中的精英怪，打死了掉落飞翔之魂，能用来合成翅膀。我正刷得起劲，连着干掉两条小白龙，掉落物捡了 12 个，心里盘算着这回翅膀材料够了。结果就在这时候，消息提示又响了。还是那个人，又来烦我了，说什么让我赶紧加那个人、提交支付记录之类的车轱辘话。</p>
+<p>我实在忍不住了，打字回他：“别烦我了好吗？你还没搞懂发生了什么吗？我至始至终没在担心你的饰品，我只在乎我的 Steam 会不会被封”我没买过你那个什么饰品，我甚至不知道 Rust 是什么游戏。你觉得你一个当事人，在这里喊什么“别让平台封禁你”，可实际上平台已经封了我大部分的社交权限了，这难道还不知足吗？就因为你那区区一个饰品的事情，浪费了一个素不相识的陌生人大半个晚上的游戏时间，你不觉得过分吗？</p>
+<p>我干脆把话说开了：“封就封咯，反正我什么都没做。如果平台敢封我的号，那谁来还我买游戏的那几百块钱？”我去年买的《女神异闻录 5 皇家版》和《女神异闻录 3 重制版》，加起来也花了不下几百块了，都还没玩多久，更别说 P3R 进度刚到中期，牢理都还在和同学一块泡温泉的。你这一封，我的钱不就打水漂了吗？对方这时候冷冷地回了一句：“如果封了，那就不关我的事，是你自己执意不交记录。”</p>
+<p>哈？还是我执意的？是我自己举报我自己、导致我自己被封号的吗？如果我没记错的话，按照这种套路，之后的剧本你是不是还要把这件事添油加醋地发到 B 站，配上什么“骗子买家拒不付款”的标题，让所有人都知道因为一次所谓的“系统错误”，让那些几乎不看搜索引擎、懒得来看我博客核实真相的人把我的名声彻底搞臭？就仅仅只是因为你截图里那个我从来没买过的饰品？有那钱我买台树莓派多好啊！</p>
+<p>我能受这气吗？支付记录那玩意儿多隐私啊，万一你让我加的这个图片里的人是个骗子呢？要知道，当时的我本来就因为前天遭遇的一波邮件轰炸而感到心神不宁——那些垃圾邮件列表的确认申请一封接一封地塞进来，全是些莫名其妙的确认链接。现在又来一个说我账号被封、要我提交各种敏感信息的，这谁能受得了？你要换谁都受不了啊，我要现实生活过得好，我还来下啥 Steam 打什么游戏啊！</p>
+<p>而且按理说，如果你真的想要回一个对你来说很重要的东西——比如你声称的饰品或者钱——难道不应该先跟我好好口头协商，双方坐下来把事情说清楚吗？协商不妥之后再举报、再封禁也不迟啊。而我作为一个 B 方，在几乎完全不知情的情况下，就被限制了一部分账号功能，还没有任何人提前提醒过我，你还一趟趟地浪费着我的游戏时间。难道这还不够吗？如果不是我设置了自动暂停，早就在哥布林突袭中掉一堆银币了！</p>
+<p>如果之后我的账号真的被封禁了，那我再也不碰什么 Steam 了。什么买断制、什么单机游戏，在那种事情如果真的发生之后，对我来说一切都是骗人的，都是国人对于外国文化无知的想象，反过来影响以前还在上小学的我。没有人会还我那买游戏花的几百块钱，最后收到的只有一封冷冰冰的封号通知，和被关在门外的无奈。这就像是我本来有一把可以随意进出公寓的钥匙，结果那天你却告诉我因为别人举报我，我家都没得住了。</p>
+<p>最后我做了什么？我把这个人举报了，是真的举报给了 Steam 官方客服，因为举报一个人实在是太简单了，这就叫作以牙还牙。我并没有不按照他说的去找什么图片里的人，因为我在无法确认对方身份真假的情况下，至少我这个举报是实实在在地递给了官方渠道，而不是交给一个来路不明的陌生人。举报完成之后，我删除了他的好友，然后回到游戏里，静静地等待一切该发生的事情发生。至于结果如何，那就听天由命吧！</p>
+<p>账号一封，就什么存在都没有了，像 Giscus 那样。没人记得我花了六百块钱，这些钱本来可以买一堆零食，囤在电脑前边吃边玩；或者拿去治治我的鼻炎，至少能让我晚上睡觉的时候不用张着嘴呼吸。但我没有，我把这些钱花在了游戏上，花在了那些所谓的“买断制单机游戏”上。我以为我是在补票，是在为小时候玩过的盗版还债，是在支持那些我真心喜欢的作品。结果呢？到头来，就因为一个我从来没见过的骗子，这六百块钱就要打水漂了。</p>
+<p>然而，反转来了，应该说好戏登场。这件事经历过后，我总算有时间静下心来思考。这其中有很多事情令我感到疑惑，为什么这个人的说话方式那么像翻译腔，好像被谷歌翻译过了一遍。还有为什么这个人甚至不知道什么是 B 站，就像是一个从来不上网的人。这不禁让我怀疑，他的图片乃至一切都是 PS 制作的。因为我也没有收到任何的 Steam 封禁通知的邮件，因为这一切实在是太不合常理了，甚至一点也不中国人。</p>
+<p>深入社交媒体搜索发现，还有很多人遭遇过这个 Steam 骗局。我搜到了一期 CSGO 的骗局视频，仔细一看发布日期——居然是 2024 年，我真的刷过这期视频。对上了，一切都对上了。我就说怎么那么熟悉。直到看到弹幕有人说，现在轮到《Rust》了，我才明白，原来我正在遭遇一场骗局。只不过我的真诚直率反而弄巧成拙了，把对方真的举报了。你能想象，那期视频里有个一样的步骤，骗子居然问博主 PS 是什么。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://090909.top">梁栋烨</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://090909.top/2026/06/01/%E9%81%AD%E9%81%87%E4%BA%86%E4%B8%80%E5%9C%BA-Steam-%E9%AA%97%E5%B1%80/">https://090909.top/2026/06/01/%E9%81%AD%E9%81%87%E4%BA%86%E4%B8%80%E5%9C%BA-Steam-%E9%AA%97%E5%B1%80/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://090909.top" target="_blank">他说</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%B8%B8%E6%88%8F%E4%BD%93%E9%AA%8C/">游戏体验</a><a class="post-meta__tags" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BB%8F%E5%8E%86/">个人经历</a><a class="post-meta__tags" href="/tags/Steam-%E5%AE%A2%E6%88%B7%E7%AB%AF/">Steam 客户端</a><a class="post-meta__tags" href="/tags/%E6%B3%B0%E6%8B%89%E7%91%9E%E4%BA%9A/">泰拉瑞亚</a><a class="post-meta__tags" href="/tags/Steam-%E9%AA%97%E5%B1%80/">Steam 骗局</a></div><div class="post-share"><div class="social-share" data-image="/assets/images/cover/other.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/06/01/%E5%86%B3%E5%AE%9A%E4%B8%8D%E5%8F%82%E5%8A%A0%E5%8D%9A%E5%AE%A2%E6%B4%BB%E5%8A%A8/" title="决定不参加博客活动"><img class="cover" src="/assets/images/cover/other.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post" loading='lazy'><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">决定不参加博客活动</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者将自己的博客网站提交至“开往”博客互推项目的经历，以及由此引发的心理变化与最终决定。提交后，机器人通过审核让其欣喜若狂，但随后人工管理者发现其网站实际未满两个月，便移除了该申请。这一反复过程让作者感到被戏弄与失望，从兴奋跌入失落。他反思自己为何如此在意规则与认可，联想到此前参加“十年之约”活动也曾因不懂规则被驳回，逐渐认识到自己性格不适合这类需要严格审核与集体审视的活动。作者认为加入活动后内容易被公开品评，违背了自己写博客自由记录、自得其乐的初衷。最终，他删除了网站上所有为参加活动预留的徽章与代码，不再追求任何收录或认可，回归到最初安静、只属于自己的写作状态。文章通过个人经历探讨了博客圈中规则、归属感与个人自由之间的冲突，表达了在失望后重新找回初心的淡然与释然。</div></div></div></a><a class="pagination-related" href="/2026/06/01/%E8%AE%B0%E4%B8%80%E6%AC%A1%E5%8E%BB%E5%A6%87%E5%B9%BC%E6%B4%97%E9%BC%BB/" title="记一次去妇幼洗鼻"><img class="cover" src="/assets/images/cover/history.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">记一次去妇幼洗鼻</div></div><div class="info-2"><div class="info-item-1">本文描述了作者因鼻塞加重前往妇幼保健院治疗鼻炎的经历。文章详细介绍了就诊流程：妇幼采用纸质登记方式，作者认为简单高效；就诊后医生安排了洗鼻治疗，但妇幼的洗鼻实际上是负压置换疗法，与人民医院的冲洗方法截然不同——需患者持续发“啊”音以封闭软腭，利用负压吸出鼻窦深处的脓鼻涕。作者因紧张配合不佳，导致治疗过程十分难受，治疗后鼻腔仍有盐水残留，在路边狼狈地排出，又因附近有人吸烟刺激而担心治疗失效。随后作者与母亲前往药店购买了洗鼻壶和专用盐。文章最后，作者感慨广东气候湿热、鼻炎带来的困扰，并祝愿大家身体健康。全文通过个人体验，对比了不同医院的治疗差异，强调了正确配合操作的重要性。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/07/01/%E4%B9%B0%E9%A5%A5%E8%8D%92%E8%81%94%E6%9C%BA%E7%89%88%E8%A2%AB%E5%9D%91%E4%BA%86/" title="买饥荒联机版被坑了"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">买饥荒联机版被坑了</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在 Steam 平台购买《饥荒联机版》游戏时，因粗心大意未仔细查看商品选项而遭遇的购买失误。作者看到打折促销后，误以为最贵的选项包含双人份赠品，便直接付款购买。事后检查库存时却发现游戏并未出现，经反复排查和向 AI 助手求助无果后，最终通过自行搜索发现，实际上最便宜的 4 元版本才附带额外拷贝可用于赠送好友，而最贵的版本仅为单人游玩版本。此时距离购买已过 10 天，账户余额不足，无法补买正确版本或支付差价。文章通过这一经历，生动揭示了用户习惯性忽视商品细节的代价，并警示在数字消费中仔细阅读条款与选项的重要性，同时反映了 AI 客服在解决具体问题时的局限性。</div></div></div></a><a class="pagination-related" href="/2026/05/25/%E6%9C%80%E8%BF%91%E5%9B%9E%E5%9D%91%E6%B3%B0%E6%8B%89%E7%91%9E%E4%BA%9A%E4%BA%86/" title="最近回坑泰拉瑞亚了"><img class="cover" src="/assets/images/cover/other.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-25</div><div class="info-item-2">最近回坑泰拉瑞亚了</div></div><div class="info-2"><div class="info-item-1">本文描述了作者因 macOS 下 Steam 客户端界面与系统设计不协调产生的视觉洁癖，一度拒绝安装该平台，并试图寻找不安装客户端就能下载离线游戏的方案，但经 AI 确认得知 Steam 的验证机制与客户端深度绑定，无优雅替代方案。最终作者妥协安装客户端，通过手机扫码登录，将界面语言改为中文，并成功下载《泰拉瑞亚》。游戏过程中，作者发现好友列表中昔日朋友已各自忙碌，联机期待落空；独自游玩时因 1.4.5 版本改动过大以及 MacBook 触控板操作不便导致体验不佳，删除角色和地图。最后作者利用挂着的梯子整理个人资料，将旧用户名 “lsy_power1234” 改为真名 “梁栋烨”，更换头像并兑换 “克苏鲁之眼” 头像框，满意关闭 Steam。全文展现了设计强迫症与游戏需求之间的拉扯，以及对数字身份与时光流逝的感慨。</div></div></div></a><a class="pagination-related" href="/2026/09/25/%E6%96%B9%E8%88%9F%E7%AC%AC%E4%B8%89%E6%AC%A1%E5%90%8C%E6%AD%A5%E8%BF%9B%E5%BA%A6/" title="方舟第三次同步进度"><img class="cover" src="/assets/images/illustrations/arknights-5.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-25</div><div class="info-item-2">方舟第三次同步进度</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在《明日方舟》这款游戏上投入大量精力后，所取得的游戏体验、角色培养和基地建设的各项进展。首先，在界面调整方面，作者基于对游戏剧情的细致梳理，将前台角色从结城理更换为暴行，以更好地体现角色与玩家之间的紧密羁绊。其次，在角色养成阶段，作者已成功将三星队伍中的所有成员都进行了满级培养，完成了基础的“毕业”阶段，目前的主要精力已转移到高成本的四星角色培养上，以提升队伍的战斗力和多样性。在基地建设系统方面，作者的基建进度达到了一个稳定的二四三配置，即 2 个交易站、4 个制造站和 3 个发电站，这实现了资源获取的半自动化，极大地优化了日常游戏流程。然而，尽管取得了显著的进步，作者目前面临的最大挑战是资源枯竭，所有的龙门币和合成材料都已被消耗殆尽，这限制了进一步的扩张和角色抽取，迫使作者必须依赖日常任务来维持游戏进程。</div></div></div></a><a class="pagination-related" href="/2026/07/01/%E7%BB%99%E4%BD%A0%E4%B8%8B%E4%B8%AA%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/" title="给你下个我的世界"><img class="cover" src="/assets/images/cover/dream.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">给你下个我的世界</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在一次郊游途中，因回校而意识到自己已缺席多个学期，并走进空荡荡的教室坐到第三排中央位置的故事。好朋友吴珏华询问作者在家忙碌的原因，作者自豪地告知自己在家里创建了网站并撰写文章。吴珏华立即用平板电脑搜索，作者指导她在必应中直接搜索自己的名字即可找到网站。然而在即将点击时，吴珏华以不习惯拼音输入法为由让作者代劳，作者虽感疑惑但仍协助操作。吴珏华浏览文章后对作者关于《我的世界》的心得表示好奇，作者发现她使用的游戏版本竟然是去年秋季自己帮忙下载的旧版，且从未更新。作者无奈之下决定帮她下载新版，同时打开自己的笔记本电脑玩《泰拉瑞亚》，在创造的世界中寻找岩浆与陆地交界处刷特殊怪物，开启旅途模式并调高刷怪速度，利用无敌模式挂机等待材料，同时等待《我的世界》安装完成。文章通过细腻的校园回忆与游戏互动，展现了作者对数字创作与游戏世界的投入。</div></div></div></a><a class="pagination-related" href="/2026/07/01/%E6%88%91%E7%BB%88%E4%BA%8E%E5%81%9A%E5%87%BA%E8%B4%9D%E5%A3%B3%E7%94%B5%E8%AF%9D%E4%BA%86/" title="我终于做出贝壳电话了"><img class="cover" src="/assets/images/illustrations/terraria-3.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-07-01</div><div class="info-item-2">我终于做出贝壳电话了</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者在游戏《泰拉瑞亚》中从一位击败大师难度月球领主的召唤师，到最终合成“毕业圣物”贝壳电话的完整冒险历程。作者先以星尘龙与七彩水晶法杖横扫世界，却因社交媒体上泰拉棱镜的优雅表现而重燃斗志，历经重建神圣地形、在白昼暴怒模式下击败光之女皇后终于获得这把幻影之剑。然而，当作者以为召唤师职业已然圆满时，社区对贝壳电话的讨论使其意识到真正的毕业是对整个世界探索广度的终极考验。贝壳电话由手机、魔法海螺、恶魔海螺融合而成，而手机本身又由 GPS、探鱼器、天气收音机等众多分散组件合成。作者只差金属探测器、魔法海螺、恶魔海螺和生命体分析仪，前三者可通过稳定刷取获得，唯独生命体分析仪只能依赖旅商随机出售，概率极低。作者为此等待数周，甚至编写屏幕检测脚本，最终在海洋边偶遇旅商时购得该组件，将所有材料合成，获得了这件实时显示数据并允许一键传送至大海与地狱的终极信息枢纽，为这场漫长而壮丽的毕业之旅画上句号。</div></div></div></a><a class="pagination-related" href="/2026/08/02/%E4%BA%8C%E6%AC%A1%E5%85%83%E7%88%B1%E5%A5%BD%E8%80%85%E7%9A%84%E8%AF%AF%E4%BC%9A/" title="二次元爱好者的误会"><img class="cover" src="/assets/images/cover/history.webp" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-02</div><div class="info-item-2">二次元爱好者的误会</div></div><div class="info-2"><div class="info-item-1">本文介绍了作者与博主卡瑟布尔从初次访问其网站到深入交流的过程，以及由此产生的认知反差。作者起初根据网站风格和二次元形象，推测对方是深度国产二次元手游玩家，随后却在聊天中发现对方既不玩《原神》《崩坏：星穹铁道》等热门作品，也不了解《泰拉瑞亚》，甚至对电脑硬件知识十分陌生。当作者展示 macOS 系统时，对方竟问出“macOS 能插 N 卡吗”以及“M 卡没听说过”等令人哭笑不得的问题。作者耐心解释了 ARM 架构、SoC 芯片与统一内存等概念，对方却以“跟手机一样”的理解收尾。文章通过一系列充满错位的对话，生动描绘了数字时代中不同用户群体在技术认知与游戏文化上的巨大差异，也折射出作者从主观臆想到逐步认清现实的幽默心路历程。</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">梁栋烨</div><div class="author-info-description">存粹是可贵的东西。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/bllyds999/"><i class="fab fa-github"></i><span>Follow</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/3632318820387151" target="_blank" title="哔哩哔哩"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a><a class="social-icon" href="https://www.douyin.com/user/MS4wLjABAAAA39yMS0wkydZ8LqO5T4bvq_OLr_2gVInpZM5OZ5f_LwDCx2DOWkORkzoMrso0qAbX?from_tab_name=main" target="_blank" title="抖音"><i class="fab fa-tiktok"></i></a><a class="social-icon" href="https://qm.qq.com/q/yFLrQDZHoW" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:contact@090909.top" target="_blank" title="电子邮箱"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">新一年，新纯粹；新执着，新的爱。</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本"><img src="/assets/images/cover/code.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="新的图片传输脚本"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本">新的图片传输脚本</a><time datetime="2026-12-09T04:42:52.000Z" title="发表于 2026-12-09 12:42:52">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="整理一些老文章"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章">整理一些老文章</a><time datetime="2026-12-08T13:58:51.000Z" title="发表于 2026-12-08 21:58:51">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="小房子和老房子"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子">小房子和老房子</a><time datetime="2026-12-08T13:12:36.000Z" title="发表于 2026-12-08 21:12:36">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="独立博客圈的未来"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来">独立博客圈的未来</a><time datetime="2026-12-08T04:01:07.000Z" title="发表于 2026-12-08 12:01:07">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="跑了好几趟厕所"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所">跑了好几趟厕所</a><time datetime="2026-12-08T03:22:42.000Z" title="发表于 2026-12-08 11:22:42">2026-12-08</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/assets/images/cover/other.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 梁栋烨</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div><div class="footer_custom_text"><a href="/sitemap.xml">网站地图</a> <a href="/atom.xml">订阅</a> <a href="javascript:stroll()">闲逛</a> <a href="javascript:blindbox()">盲盒</a> <a href="mailto:subscribe@090909.top">邮件推送</a> <br> <div id="friends"></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><script src="/js/tw_cn.js?v=5.5.5"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/assets/js/stroll.js"></script><script src="/assets/js/blindbox.js"></script><script src="/assets/js/friends.js"></script><script src="/assets/js/routing.js"></script><script src="/assets/js/fix.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://statistics.090909.top/script.js', {
+      'data-website-id': 'c6e39aa4-681a-4d9a-ba89-33415a3ba7ca',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}&path=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://statistics.090909.top/api/websites/c6e39aa4-681a-4d9a-ba89-33415a3ba7ca/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews) {
+            pagePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors) {
+            siteUV.textContent = typeof data.visitors.value !== 'undefined' ? data.visitors.value : data.visitors
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews) {
+            sitePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>

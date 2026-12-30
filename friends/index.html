@@ -1,0 +1,1515 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>友链 | 他说</title><meta name="author" content="梁栋烨"><meta name="copyright" content="梁栋烨"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="站点信息   项目 描述    名称 他说   图标 https:&#x2F;&#x2F;090909.top&#x2F;assets&#x2F;images&#x2F;logo.ico   网址 https:&#x2F;&#x2F;090909.top&#x2F;   描述 梁栋烨的博客网站。   截图 https:&#x2F;&#x2F;090909.top&#x2F;assets&#x2F;images&#x2F;screenshot.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="友链">
+<meta property="og:url" content="https://090909.top/friends/index.html">
+<meta property="og:site_name" content="他说">
+<meta property="og:description" content="站点信息   项目 描述    名称 他说   图标 https:&#x2F;&#x2F;090909.top&#x2F;assets&#x2F;images&#x2F;logo.ico   网址 https:&#x2F;&#x2F;090909.top&#x2F;   描述 梁栋烨的博客网站。   截图 https:&#x2F;&#x2F;090909.top&#x2F;assets&#x2F;images&#x2F;screenshot.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://090909.top/assets/images/avatar.webp">
+<meta property="article:published_time" content="2026-04-03T14:29:23.000Z">
+<meta property="article:modified_time" content="2026-11-20T18:06:31.000Z">
+<meta property="article:author" content="梁栋烨">
+<meta property="article:tag" content="梁栋烨, 博客, 个人生活, 工作经历, 项目经历">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://090909.top/assets/images/avatar.webp"><script type="application/ld+json"></script><link rel="shortcut icon" href="/assets/images/logo.ico"><link rel="canonical" href="https://090909.top/friends/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="manifest" href="/assets/pwa/manifest.json"/><link rel="apple-touch-icon" sizes="180x180" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo.ico"/><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/logo.ico"/><link rel="mask-icon" href="/assets/images/logo.ico" color="#5bbad5"/><link rel="stylesheet" href="/css/index.css?v=5.5.5"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '友链',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/pagination.css"><link rel="stylesheet" href="/assets/css/svg.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="他说" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div></div></div><div class="page type-link" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/assets/images/hero.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">他说</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-layer-group"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 相册</span></a></div><div class="menus_item"><a class="site-page" href="/friends/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about"><i class="fa-fw fas fa-person"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">友链</h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><div class="flink"><h2 id="我的朋友"><a href="#我的朋友" class="headerlink" title="我的朋友"></a>我的朋友</h2><div class="flink-desc">我添加的友情链接！</div> <div class="flink-list">
+  <div class="flink-list-item">
+    <a href="https://blog.djxx.club/" title="小小小韩" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="小小小韩" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">小小小韩</div>
+      <div class="flink-item-desc" title="专注生活和开发的程序员博客！">专注生活和开发的程序员博客！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://wcowin.work/" title="王科文" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="王科文" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">王科文</div>
+      <div class="flink-item-desc" title="写的 MkDocs 教程很好！">写的 MkDocs 教程很好！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://xfchannel.top/" title="小芬" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="小芬" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">小芬</div>
+      <div class="flink-item-desc" title="这个懒狗好像不咋写博客诶！">这个懒狗好像不咋写博客诶！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://muchili-code.github.io/" title="慕迟离" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="慕迟离" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">慕迟离</div>
+      <div class="flink-item-desc" title="体制内的好像不咋更新吧？">体制内的好像不咋更新吧？</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://fengcblog.880200.xyz/" title="峰哥" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="峰哥" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">峰哥</div>
+      <div class="flink-item-desc" title="他拍的照片真的很好看！">他拍的照片真的很好看！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://qiukui-note.happy365.day/" title="秋葵笔记" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="秋葵笔记" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">秋葵笔记</div>
+      <div class="flink-item-desc" title="他写的笔记很好，我很喜欢！">他写的笔记很好，我很喜欢！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.zplb.top/" title="周配萝卜" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="周配萝卜" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">周配萝卜</div>
+      <div class="flink-item-desc" title="好朋友，好像还是个二次元！">好朋友，好像还是个二次元！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://930309.xyz/" title="乐依利" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="乐依利" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">乐依利</div>
+      <div class="flink-item-desc" title="在秋葵评论区认识的小博主！">在秋葵评论区认识的小博主！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://tianmiao.site/" title="天渺工作室" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="天渺工作室" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">天渺工作室</div>
+      <div class="flink-item-desc" title="B 站新朋友，分享小技巧！">B 站新朋友，分享小技巧！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://lygalaxy.cn/" title="冷月笙寒" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="冷月笙寒" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">冷月笙寒</div>
+      <div class="flink-item-desc" title="分享一些有意思的小工具！">分享一些有意思的小工具！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://hxqblog.cn/" title="芊" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="芊" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">芊</div>
+      <div class="flink-item-desc" title="分享一些英语学习笔记！">分享一些英语学习笔记！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://wang618.cn/" title="旺东" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="旺东" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">旺东</div>
+      <div class="flink-item-desc" title="看他分享生活，挺有意思的！">看他分享生活，挺有意思的！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.ayeez.cn/" title="阿叶" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="阿叶" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">阿叶</div>
+      <div class="flink-item-desc" title="黑客风网站，爱好网络安全！">黑客风网站，爱好网络安全！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.tsh520.cn/" title="团子和蛋糕" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="团子和蛋糕" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">团子和蛋糕</div>
+      <div class="flink-item-desc" title="很爱学习，还会自己写笔记！">很爱学习，还会自己写笔记！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.xinghuisama.top/" title="幸荟" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="幸荟" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">幸荟</div>
+      <div class="flink-item-desc" title="网站是二次元风格啊！">网站是二次元风格啊！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.3181314.xyz/" title="奇怪先生" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="奇怪先生" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">奇怪先生</div>
+      <div class="flink-item-desc" title="喜欢分享技术的博主！">喜欢分享技术的博主！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://karina.xin/" title="琳琳" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="琳琳" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">琳琳</div>
+      <div class="flink-item-desc" title="她的博客内容很随心！">她的博客内容很随心！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.ksable.top/" title="卡瑟布尔" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="卡瑟布尔" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">卡瑟布尔</div>
+      <div class="flink-item-desc" title="高中生更新少也正常啦！">高中生更新少也正常啦！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://benign.host/" title="本尼格" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="本尼格" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">本尼格</div>
+      <div class="flink-item-desc" title="博客内容专注技术分享！">博客内容专注技术分享！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://nxxy335.top/" title="暖心向阳" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="暖心向阳" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">暖心向阳</div>
+      <div class="flink-item-desc" title="博客内容专注自己的生活！">博客内容专注自己的生活！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://wrcbdjdh.cloud/" title="瓦尔杰德赫" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="瓦尔杰德赫" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">瓦尔杰德赫</div>
+      <div class="flink-item-desc" title="他是最近开始写博客的新手！">他是最近开始写博客的新手！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.lqay.cn/" title="流欺" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="流欺" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">流欺</div>
+      <div class="flink-item-desc" title="又是个二次元主题的网站！">又是个二次元主题的网站！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.zhheo.com/" title="张洪" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="张洪" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">张洪</div>
+      <div class="flink-item-desc" title="洪佬的实用工具发布时间！">洪佬的实用工具发布时间！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.skyue.com/" title="拾月" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="拾月" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">拾月</div>
+      <div class="flink-item-desc" title="喜欢的博主，永不停更！">喜欢的博主，永不停更！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://home.132614.xyz" title="椰汁" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="椰汁" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">椰汁</div>
+      <div class="flink-item-desc" title="平时很懒的小博主，初中生！">平时很懒的小博主，初中生！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.huizhi.ink/" title="会枝" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="会枝" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">会枝</div>
+      <div class="flink-item-desc" title="喜欢在网站发一些碎碎念！">喜欢在网站发一些碎碎念！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://hanchan.vip/" title="在下寒江雪" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="在下寒江雪" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">在下寒江雪</div>
+      <div class="flink-item-desc" title="论坛上认识的老熟人！">论坛上认识的老熟人！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://mrwuliu.top/" title="污柳先生" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="污柳先生" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">污柳先生</div>
+      <div class="flink-item-desc" title="他的写作内容很随心！">他的写作内容很随心！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.mosicong.top/" title="小葱" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="小葱" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">小葱</div>
+      <div class="flink-item-desc" title="他的梦想是星辰大海！">他的梦想是星辰大海！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.nanzhiy.cn/" title="楠楠" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="楠楠" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">楠楠</div>
+      <div class="flink-item-desc" title="安安静静存在就很好！">安安静静存在就很好！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.apodfg.com/" title="李许伟" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="李许伟" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">李许伟</div>
+      <div class="flink-item-desc" title="他想要走遍世界各地！">他想要走遍世界各地！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://lemonadorable.github.io/" title="柠檬" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="柠檬" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">柠檬</div>
+      <div class="flink-item-desc" title="他希望自己美梦成真！">他希望自己美梦成真！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://mccsjs.cn/" title="麦卡杰斯" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="麦卡杰斯" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">麦卡杰斯</div>
+      <div class="flink-item-desc" title="他等待一个迷路的夜！">他等待一个迷路的夜！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://xingwangzhe.fun/" title="姓王者" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="姓王者" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">姓王者</div>
+      <div class="flink-item-desc" title="他希望创造无限可能！">他希望创造无限可能！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://taozhiyy.top/" title="桃之夭夭" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="桃之夭夭" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">桃之夭夭</div>
+      <div class="flink-item-desc" title="这是桃之夭夭的小屋！">这是桃之夭夭的小屋！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://vind.ink/" title="风影" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="风影" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">风影</div>
+      <div class="flink-item-desc" title="又是一个有趣的灵魂！">又是一个有趣的灵魂！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://ttquk.github.io/" title="清沫" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="清沫" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">清沫</div>
+      <div class="flink-item-desc" title="喜欢二次元的小博主！">喜欢二次元的小博主！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://nnnj.org/" title="伊夫" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="伊夫" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">伊夫</div>
+      <div class="flink-item-desc" title="喜欢碎碎念的小博主！">喜欢碎碎念的小博主！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://ddmer.ccwu.cc/" title="呆呆猫" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="呆呆猫" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">呆呆猫</div>
+      <div class="flink-item-desc" title="分享花谱的艺术小站！">分享花谱的艺术小站！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.fqzlr.top/" title="番茄主理人" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="番茄主理人" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">番茄主理人</div>
+      <div class="flink-item-desc" title="分享建站教程的博主！">分享建站教程的博主！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://xgrblog.cn/" title="希格鲁特" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="希格鲁特" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">希格鲁特</div>
+      <div class="flink-item-desc" title="他的内容主要是编程！">他的内容主要是编程！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://1900.live/" title="幺九零零" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="幺九零零" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">幺九零零</div>
+      <div class="flink-item-desc" title="灯泡扭进脑袋的家伙！">灯泡扭进脑袋的家伙！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.224418.xyz/" title="傥师妹" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="傥师妹" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">傥师妹</div>
+      <div class="flink-item-desc" title="她在渴望重新认识你！">她在渴望重新认识你！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.233002.xyz/" title="水星引力" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="水星引力" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">水星引力</div>
+      <div class="flink-item-desc" title="什么信息都有的小站！">什么信息都有的小站！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.hollowman.cn/" title="我心向阳" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="我心向阳" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">我心向阳</div>
+      <div class="flink-item-desc" title="建站和系统都更的站！">建站和系统都更的站！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://me.xu19.com/" title="军爸" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="军爸" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">军爸</div>
+      <div class="flink-item-desc" title="他喜欢单片机和编程！">他喜欢单片机和编程！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.pipishe.com/" title="皮皮社长" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="皮皮社长" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">皮皮社长</div>
+      <div class="flink-item-desc" title="他觉得皮一下也挺好！">他觉得皮一下也挺好！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.yc520.top/" title="语初" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="语初" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">语初</div>
+      <div class="flink-item-desc" title="他致力于传播好资源！">他致力于传播好资源！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://ragnote.top/" title="艾利克斯" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="艾利克斯" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">艾利克斯</div>
+      <div class="flink-item-desc" title="他喜欢关注人工智能！">他喜欢关注人工智能！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://shijiucode.cn/" title="拾玖" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="拾玖" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">拾玖</div>
+      <div class="flink-item-desc" title="一个极简风格的博客！">一个极简风格的博客！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.amamo.top/" title="年华" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="年华" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">年华</div>
+      <div class="flink-item-desc" title="他喜欢分享生活技术！">他喜欢分享生活技术！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.xuioo.com/" title="小悠" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="小悠" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">小悠</div>
+      <div class="flink-item-desc" title="他渴望纯粹祈愿成真！">他渴望纯粹祈愿成真！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://suyanxi.top/" title="言希" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="言希" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">言希</div>
+      <div class="flink-item-desc" title="他喜欢写温暖的事情！">他喜欢写温暖的事情！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://eliauk312.top/" title="艾莉雅克" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="艾莉雅克" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">艾莉雅克</div>
+      <div class="flink-item-desc" title="他喜欢记录奇思妙想！">他喜欢记录奇思妙想！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.wudarensheng.top/" title="无大人生" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="无大人生" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">无大人生</div>
+      <div class="flink-item-desc" title="他向往到全世界走走！">他向往到全世界走走！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://720info.top/" title="柒贰零" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="柒贰零" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">柒贰零</div>
+      <div class="flink-item-desc" title="他想用代码解决问题！">他想用代码解决问题！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://detached.online/" title="德塔驰" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="德塔驰" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">德塔驰</div>
+      <div class="flink-item-desc" title="一个有趣的生活博客！">一个有趣的生活博客！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://tutu.pink/" title="兔兔" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="兔兔" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">兔兔</div>
+      <div class="flink-item-desc" title="他向往他人理解自己！">他向往他人理解自己！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://chenyicheng.cn/" title="陈义程" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="陈义程" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">陈义程</div>
+      <div class="flink-item-desc" title="他喜欢现代化前后端！">他喜欢现代化前后端！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://zhongweb.cn/" title="钟" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="钟" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">钟</div>
+      <div class="flink-item-desc" title="喜欢互联网的医学生！">喜欢互联网的医学生！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://baiyangmu.xyz/" title="星空" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="星空" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">星空</div>
+      <div class="flink-item-desc" title="悬浮在深空中的驿站！">悬浮在深空中的驿站！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.yujingblog.top/" title="鱼鲸" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="鱼鲸" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">鱼鲸</div>
+      <div class="flink-item-desc" title="不怨别人才是真本事！">不怨别人才是真本事！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://retmon.cc/" title="樱桃" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="樱桃" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">樱桃</div>
+      <div class="flink-item-desc" title="代码现在就是我的了！">代码现在就是我的了！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.vemiy.com/" title="温米" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="温米" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">温米</div>
+      <div class="flink-item-desc" title="回首期待着新的一天！">回首期待着新的一天！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://linlog.top/" title="林" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="林" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">林</div>
+      <div class="flink-item-desc" title="记录自己观察的小站！">记录自己观察的小站！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://bk.zhaozhiqiang.pw/" title="星宇安全" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="星宇安全" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">星宇安全</div>
+      <div class="flink-item-desc" title="网络安全实验的团队！">网络安全实验的团队！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.jerrynis.com/" title="杰瑞尼斯" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="杰瑞尼斯" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">杰瑞尼斯</div>
+      <div class="flink-item-desc" title="他非常喜欢享受生活！">他非常喜欢享受生活！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://wenlei.top/" title="文磊" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="文磊" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">文磊</div>
+      <div class="flink-item-desc" title="他想用代码丈量世界！">他想用代码丈量世界！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.cuizi.top/" title="子涵" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="子涵" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">子涵</div>
+      <div class="flink-item-desc" title="他希望保持诚实好奇！">他希望保持诚实好奇！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://clannad.top/" title="汉泽河" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="汉泽河" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">汉泽河</div>
+      <div class="flink-item-desc" title="欢迎来到他的博客站！">欢迎来到他的博客站！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.world4u.cn/" title="世界为你" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="世界为你" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">世界为你</div>
+      <div class="flink-item-desc" title="他想把世界整理给你！">他想把世界整理给你！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.pzwboy.top/" title="普滋男孩" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="普滋男孩" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">普滋男孩</div>
+      <div class="flink-item-desc" title="玩游戏认识的新朋友！">玩游戏认识的新朋友！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blog.woodfish.site/" title="木鱼" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="木鱼" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">木鱼</div>
+      <div class="flink-item-desc" title="他并不是那个老木鱼！">他并不是那个老木鱼！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://xiaofeishu-boke.netlify.app/" title="小废鼠" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="小废鼠" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">小废鼠</div>
+      <div class="flink-item-desc" title="曾是本博客早期友链！">曾是本博客早期友链！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.bellard.org/" title="贝拉" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/friend.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="贝拉" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">贝拉</div>
+      <div class="flink-item-desc" title="他是很厉害的程序员！">他是很厉害的程序员！</div>
+    </a>
+  </div></div><h2 id="实用工具"><a href="#实用工具" class="headerlink" title="实用工具"></a>实用工具</h2><div class="flink-desc">我分享的实用工具！</div> <div class="flink-list">
+  <div class="flink-list-item">
+    <a href="https://www.yysuni.com/image-toolbox" title="图片压缩" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="图片压缩" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">图片压缩</div>
+      <div class="flink-item-desc" title="前端大佬写的图片压缩工具！">前端大佬写的图片压缩工具！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.freeconvert.com/" title="格式转换" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="格式转换" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">格式转换</div>
+      <div class="flink-item-desc" title="免费文件格式在线转换工具！">免费文件格式在线转换工具！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://github.com/" title="代码仓库" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="代码仓库" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">代码仓库</div>
+      <div class="flink-item-desc" title="这简直是最开源的一集！">这简直是最开源的一集！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.speedynote.org/" title="触屏笔记" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="触屏笔记" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">触屏笔记</div>
+      <div class="flink-item-desc" title="群主开发的 PDF 触屏笔记工具！">群主开发的 PDF 触屏笔记工具！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://obsidian.md/" title="文字笔记" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="文字笔记" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">文字笔记</div>
+      <div class="flink-item-desc" title="最喜欢的笔记，以前拿这个写文章！">最喜欢的笔记，以前拿这个写文章！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://uutool.cn/img-radius/" title="图标制作" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="图标制作" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">图标制作</div>
+      <div class="flink-item-desc" title="上传图片，圆角调成 180 大小！">上传图片，圆角调成 180 大小！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://iotools.cloud/zh/tool/pwa-web-app-manifest-generator/" title="应用清单" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="应用清单" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">应用清单</div>
+      <div class="flink-item-desc" title="网页应用清单生成器！">网页应用清单生成器！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.jyshare.com/front-end/6214/#3f6c7f" title="图片取色" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="图片取色" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">图片取色</div>
+      <div class="flink-item-desc" title="菜鸟教程站长的取色工具！">菜鸟教程站长的取色工具！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.nullgo.com/web/video-frame" title="视频截图" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="视频截图" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">视频截图</div>
+      <div class="flink-item-desc" title="博主看川编写的取色工具！">博主看川编写的取色工具！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://tools.top/ip-location.html" title="归属查询" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="归属查询" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">归属查询</div>
+      <div class="flink-item-desc" title="通过互联网地址查询归属！">通过互联网地址查询归属！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://picshare.880200.xyz/" title="摄影分享" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="摄影分享" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">摄影分享</div>
+      <div class="flink-item-desc" title="快速为图片添加分享页脚！">快速为图片添加分享页脚！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.mcschematic.top/home/" title="建造投影" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="建造投影" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">建造投影</div>
+      <div class="flink-item-desc" title="免费的公共我的世界投影！">免费的公共我的世界投影！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://www.craftmc.net/tools/resource-pack-merger" title="材质合并" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="材质合并" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">材质合并</div>
+      <div class="flink-item-desc" title="在线合并我的世界材质包！">在线合并我的世界材质包！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://mccag.cn/" title="头像生成" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/tool.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="头像生成" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">头像生成</div>
+      <div class="flink-item-desc" title="在线生成我的世界大头照！">在线生成我的世界大头照！</div>
+    </a>
+  </div></div><h2 id="有趣网站"><a href="#有趣网站" class="headerlink" title="有趣网站"></a>有趣网站</h2><div class="flink-desc">我逛过的有趣网站！</div> <div class="flink-list">
+  <div class="flink-list-item">
+    <a href="https://links.needhelp.icu/" title="博客宇宙" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/toy.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="博客宇宙" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">博客宇宙</div>
+      <div class="flink-item-desc" title="像宇宙一样收录博客网站！">像宇宙一样收录博客网站！</div>
+    </a>
+  </div>
+  <div class="flink-list-item">
+    <a href="https://blogroll.online/" title="博客聚合" target="_blank">
+      <div class="flink-item-icon">
+        <img class="no-lightbox" src="/assets/images/toy.svg" onerror='this.onerror=null;this.src="/img/friend_404.gif"' alt="博客聚合" / loading='lazy'>
+      </div>
+      <div class="flink-item-name">博客聚合</div>
+      <div class="flink-item-desc" title="中文独立博客的聚合列表！">中文独立博客的聚合列表！</div>
+    </a>
+  </div></div><h2 id="站点信息"><a href="#站点信息" class="headerlink" title="站点信息"></a>站点信息</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>名称</td>
+<td>他说</td>
+</tr>
+<tr>
+<td>图标</td>
+<td><a href="https://090909.top/assets/images/logo.ico">https://090909.top/assets/images/logo.ico</a></td>
+</tr>
+<tr>
+<td>网址</td>
+<td><a href="https://090909.top/">https://090909.top/</a></td>
+</tr>
+<tr>
+<td>描述</td>
+<td>梁栋烨的博客网站。</td>
+</tr>
+<tr>
+<td>截图</td>
+<td><a href="https://090909.top/assets/images/screenshot.webp">https://090909.top/assets/images/screenshot.webp</a></td>
+</tr>
+</tbody></table>
+</div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/assets/images/avatar.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">梁栋烨</div><div class="author-info-description">存粹是可贵的东西。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">450</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">414</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/bllyds999/"><i class="fab fa-github"></i><span>Follow</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://space.bilibili.com/3632318820387151" target="_blank" title="哔哩哔哩"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a><a class="social-icon" href="https://www.douyin.com/user/MS4wLjABAAAA39yMS0wkydZ8LqO5T4bvq_OLr_2gVInpZM5OZ5f_LwDCx2DOWkORkzoMrso0qAbX?from_tab_name=main" target="_blank" title="抖音"><i class="fab fa-tiktok"></i></a><a class="social-icon" href="https://qm.qq.com/q/yFLrQDZHoW" target="_blank" title="QQ"><i class="fab fa-qq"></i></a><a class="social-icon" href="mailto:contact@090909.top" target="_blank" title="电子邮箱"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">新一年，新纯粹；新执着，新的爱。</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本"><img src="/assets/images/cover/code.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="新的图片传输脚本"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/09/%E6%96%B0%E7%9A%84%E5%9B%BE%E7%89%87%E4%BC%A0%E8%BE%93%E8%84%9A%E6%9C%AC/" title="新的图片传输脚本">新的图片传输脚本</a><time datetime="2026-12-09T04:42:52.000Z" title="发表于 2026-12-09 12:42:52">2026-12-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="整理一些老文章"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E6%95%B4%E7%90%86%E4%B8%80%E4%BA%9B%E8%80%81%E6%96%87%E7%AB%A0/" title="整理一些老文章">整理一些老文章</a><time datetime="2026-12-08T13:58:51.000Z" title="发表于 2026-12-08 21:58:51">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="小房子和老房子"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E5%B0%8F%E6%88%BF%E5%AD%90%E5%92%8C%E8%80%81%E6%88%BF%E5%AD%90/" title="小房子和老房子">小房子和老房子</a><time datetime="2026-12-08T13:12:36.000Z" title="发表于 2026-12-08 21:12:36">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来"><img src="/assets/images/cover/other.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="独立博客圈的未来"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2%E5%9C%88%E7%9A%84%E6%9C%AA%E6%9D%A5/" title="独立博客圈的未来">独立博客圈的未来</a><time datetime="2026-12-08T04:01:07.000Z" title="发表于 2026-12-08 12:01:07">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所"><img src="/assets/images/cover/history.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="跑了好几趟厕所"/ loading='lazy'></a><div class="content"><a class="title" href="/2026/12/08/%E8%B7%91%E4%BA%86%E5%A5%BD%E5%87%A0%E8%B6%9F%E5%8E%95%E6%89%80/" title="跑了好几趟厕所">跑了好几趟厕所</a><time datetime="2026-12-08T03:22:42.000Z" title="发表于 2026-12-08 11:22:42">2026-12-08</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>分类</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E6%95%99%E7%A8%8B%E5%B0%8F%E7%AB%99/"><span class="card-category-list-name">梁栋烨的教程小站</span><span class="card-category-list-count">6</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E6%9D%82%E8%B0%88%E5%B0%8F%E7%AB%99/"><span class="card-category-list-name">梁栋烨的杂谈小站</span><span class="card-category-list-count">170</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E6%A2%A6%E5%A2%83%E5%B0%8F%E7%AB%99/"><span class="card-category-list-name">梁栋烨的梦境小站</span><span class="card-category-list-count">52</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E6%B8%B8%E6%88%8F%E5%B0%8F%E7%AB%99/"><span class="card-category-list-name">梁栋烨的游戏小站</span><span class="card-category-list-count">33</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E7%BA%AA%E5%AE%9E%E5%B0%8F%E7%AB%99/"><span class="card-category-list-name">梁栋烨的纪实小站</span><span class="card-category-list-count">131</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E6%A2%81%E6%A0%8B%E7%83%A8%E7%9A%84%E7%BC%96%E7%A8%8B%E5%B0%8F%E7%AB%99/"><span class="card-category-list-name">梁栋烨的编程小站</span><span class="card-category-list-count">58</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/%E6%96%87%E4%BB%B6%E5%88%86%E7%B1%BB/" style="font-size: 1.14em; color: #999a9c">文件分类</a> <a href="/tags/%E6%8A%80%E6%9C%AF%E8%AE%A8%E8%AE%BA/" style="font-size: 1.39em; color: #99a5b5">技术讨论</a> <a href="/tags/%E6%A2%A6/" style="font-size: 1.43em; color: #99a6b8">梦</a> <a href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/" style="font-size: 1.32em; color: #99a2ae">服务器</a> <a href="/tags/GitHub/" style="font-size: 1.17em; color: #999ca0">GitHub</a> <a href="/tags/%E5%A4%A7%E9%80%83%E6%9D%80/" style="font-size: 1.1em; color: #999">大逃杀</a> <a href="/tags/%E4%BA%BA%E9%97%B4%E4%BD%93%E5%88%86%E6%9E%90/" style="font-size: 1.1em; color: #999">人间体分析</a> <a href="/tags/%E5%9B%BE%E7%89%87%E5%8D%A0%E4%BD%8D/" style="font-size: 1.1em; color: #999">图片占位</a> <a href="/tags/%E7%AE%97%E6%B3%95%E6%8E%A8%E8%8D%90/" style="font-size: 1.17em; color: #999ca0">算法推荐</a> <a href="/tags/%E8%AE%A2%E7%A5%A8%E5%8F%96%E6%B6%88/" style="font-size: 1.1em; color: #999">订票取消</a> <a href="/tags/%E8%87%AA%E5%BB%BA%E6%9C%8D%E5%8A%A1%E5%99%A8/" style="font-size: 1.21em; color: #999da3">自建服务器</a> <a href="/tags/%E5%B9%BF%E5%B7%9E%E5%87%BA%E8%A1%8C/" style="font-size: 1.21em; color: #999da3">广州出行</a> <a href="/tags/%E9%92%93%E9%B1%BC%E5%AE%89%E5%85%A8/" style="font-size: 1.1em; color: #999">钓鱼安全</a> <a href="/tags/%E5%8D%9A%E5%AE%A2/" style="font-size: 1.46em; color: #99a8bc">博客</a> <a href="/tags/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/" style="font-size: 1.1em; color: #999">编程语言</a> <a href="/tags/Cloudflare/" style="font-size: 1.32em; color: #99a2ae">Cloudflare</a> <a href="/tags/%E9%9A%8F%E6%9C%BA%E8%B7%B3%E8%BD%AC/" style="font-size: 1.14em; color: #999a9c">随机跳转</a> <a href="/tags/%E7%AB%AF%E5%8D%88%E8%8A%82/" style="font-size: 1.1em; color: #999">端午节</a> <a href="/tags/%E8%82%89%E9%B8%BD/" style="font-size: 1.21em; color: #999da3">肉鸽</a> <a href="/tags/%E5%9F%BA%E5%BB%BA/" style="font-size: 1.1em; color: #999">基建</a> <a href="/tags/%E5%B0%BC%E6%96%AF%E6%B9%96%E6%B0%B4%E6%80%AA/" style="font-size: 1.1em; color: #999">尼斯湖水怪</a> <a href="/tags/%E7%A9%BA%E5%B2%9B%E7%94%9F%E5%AD%98/" style="font-size: 1.14em; color: #999a9c">空岛生存</a> <a href="/tags/%E6%B8%85%E5%8D%8E%E9%95%9C%E5%83%8F/" style="font-size: 1.1em; color: #999">清华镜像</a> <a href="/tags/%E6%9C%AB%E5%BD%B1%E9%BE%99/" style="font-size: 1.1em; color: #999">末影龙</a> <a href="/tags/%E6%96%87%E6%9C%AC%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/" style="font-size: 1.1em; color: #999">文本扩散模型</a> <a href="/tags/%E7%9F%AD%E5%89%A7/" style="font-size: 1.1em; color: #999">短剧</a> <a href="/tags/%E7%94%B5%E8%A7%86%E7%9B%92%E5%AD%90/" style="font-size: 1.1em; color: #999">电视盒子</a> <a href="/tags/Node-js/" style="font-size: 1.1em; color: #999">Node.js</a> <a href="/tags/%E4%BB%A3%E9%99%85%E6%B2%9F%E9%80%9A/" style="font-size: 1.1em; color: #999">代际沟通</a> <a href="/tags/GitHub-Pages/" style="font-size: 1.17em; color: #999ca0">GitHub Pages</a> <a href="/tags/%E5%85%89%E7%BA%A4%E9%97%AE%E9%A2%98/" style="font-size: 1.1em; color: #999">光纤问题</a> <a href="/tags/B-%E7%AB%99%E5%B0%8F%E7%AB%99/" style="font-size: 1.1em; color: #999">B 站小站</a> <a href="/tags/%E7%BD%91%E7%BB%9C%E6%9A%B4%E5%8A%9B/" style="font-size: 1.1em; color: #999">网络暴力</a> <a href="/tags/%E7%81%B5%E9%AD%82%E7%AB%9E%E8%B5%9B/" style="font-size: 1.1em; color: #999">灵魂竞赛</a> <a href="/tags/%E6%B7%B1%E5%A4%9C%E6%95%85%E4%BA%8B/" style="font-size: 1.25em; color: #999fa7">深夜故事</a> <a href="/tags/%E9%A5%AE%E9%A3%9F%E4%B9%A0%E6%83%AF/" style="font-size: 1.28em; color: #99a0aa">饮食习惯</a> <a href="/tags/%E6%B8%B8%E6%88%8F%E6%8A%80%E6%9C%AF/" style="font-size: 1.35em; color: #99a3b1">游戏技术</a> <a href="/tags/%E7%AE%97%E6%B3%95/" style="font-size: 1.1em; color: #999">算法</a> <a href="/tags/Cloudflare-Pages/" style="font-size: 1.1em; color: #999">Cloudflare Pages</a> <a href="/tags/%E4%B8%AA%E4%BA%BA%E7%BB%8F%E5%8E%86/" style="font-size: 1.5em; color: #99a9bf">个人经历</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>归档</span>
+      <a class="card-more-btn" href="/archives/"
+            title="查看更多">
+            <i class="fas fa-angle-right"></i>
+          </a>
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              十二月 2026
+            </span>
+            <span class="card-archive-list-count">50</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/11/">
+            <span class="card-archive-list-date">
+              十一月 2026
+            </span>
+            <span class="card-archive-list-count">50</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/10/">
+            <span class="card-archive-list-date">
+              十月 2026
+            </span>
+            <span class="card-archive-list-count">50</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/09/">
+            <span class="card-archive-list-date">
+              九月 2026
+            </span>
+            <span class="card-archive-list-count">50</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/08/">
+            <span class="card-archive-list-date">
+              八月 2026
+            </span>
+            <span class="card-archive-list-count">50</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/07/">
+            <span class="card-archive-list-date">
+              七月 2026
+            </span>
+            <span class="card-archive-list-count">50</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/06/">
+            <span class="card-archive-list-date">
+              六月 2026
+            </span>
+            <span class="card-archive-list-count">50</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/05/">
+            <span class="card-archive-list-date">
+              五月 2026
+            </span>
+            <span class="card-archive-list-count">50</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">450</div></div><div class="webinfo-item"><div class="item-name">本站总字数 :</div><div class="item-count">621.6k</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-30T12:51:14.670Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/assets/images/hero.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 梁栋烨</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.5</a></span></div><div class="footer_custom_text"><a href="/sitemap.xml">网站地图</a> <a href="/atom.xml">订阅</a> <a href="javascript:stroll()">闲逛</a> <a href="javascript:blindbox()">盲盒</a> <a href="mailto:subscribe@090909.top">邮件推送</a> <br> <div id="friends"></div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.5"></script><script src="/js/main.js?v=5.5.5"></script><script src="/js/tw_cn.js?v=5.5.5"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.outerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        if (typeof svg === 'string') {
+          openSvgInNewTab({ source: svg, initViewBox })
+          return
+        }
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+
+    // Avoid binding multiple times on themeChange/pjax
+    if (wrap.__mermaidGestureBound) return
+    wrap.__mermaidGestureBound = true
+
+    // Helper: map client (viewport) coordinate -> viewBox coordinate
+    const clientToViewBox = (clientX, clientY) => {
+      const rect = svg.getBoundingClientRect()
+      const vb = wrap.__mermaidCurViewBox || getSvgViewBox(svg)
+      const x = vb[0] + (clientX - rect.left) * (vb[2] / rect.width)
+      const y = vb[1] + (clientY - rect.top) * (vb[3] / rect.height)
+      return { x, y, rect, vb }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      startCenter: null
+    }
+
+    const clampVb = vb => {
+      const init = wrap.__mermaidInitViewBox || vb
+      const minW = init[2] * 0.1
+      const maxW = init[2] * 10
+      const minH = init[3] * 0.1
+      const maxH = init[3] * 10
+      vb[2] = clamp(vb[2], minW, maxW)
+      vb[3] = clamp(vb[3], minH, maxH)
+      return vb
+    }
+
+    const setCurVb = vb => {
+      vb = clampVb(vb)
+      wrap.__mermaidCurViewBox = vb
+      setSvgViewBox(svg, vb)
+    }
+
+    const onPointerDown = e => {
+      // Allow only primary button for mouse
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      if (state.pointers.size === 1) {
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        state.startCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 }
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+
+      // Pan with 1 pointer
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = [...state.pointers.values()][0]
+        const prev = { x: e.clientX - e.movementX, y: e.clientY - e.movementY }
+        // movementX/Y unreliable on touch, compute from stored last position
+        const last = wrap.__mermaidLastSinglePointer || p
+        const dxClient = p.x - last.x
+        const dyClient = p.y - last.y
+        wrap.__mermaidLastSinglePointer = p
+
+        const { rect } = clientToViewBox(p.x, p.y)
+        const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+        const dx = dxClient * (vb[2] / rect.width)
+        const dy = dyClient * (vb[3] / rect.height)
+        setCurVb([vb[0] - dx, vb[1] - dy, vb[2], vb[3]])
+        return
+      }
+
+      // Pinch zoom with 2 pointers
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist // dist bigger => zoom in (viewBox smaller)
+
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const centerClient = { x: cx, y: cy }
+
+        const pxy = clientToViewBox(centerClient.x, centerClient.y)
+        const cpx = pxy.x
+        const cpy = pxy.y
+
+        const vb = zoomAtPoint(state.startVb, factor, cpx, cpy)
+        setCurVb(vb)
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+        state.startCenter = null
+        wrap.__mermaidLastSinglePointer = null
+      } else if (state.pointers.size === 1) {
+        // reset single pointer baseline to avoid jump
+        wrap.__mermaidLastSinglePointer = [...state.pointers.values()][0]
+      }
+    }
+
+    // Wheel zoom (mouse/trackpad)
+    const onWheel = e => {
+      // ctrlKey on mac trackpad pinch; we treat both as zoom
+      e.preventDefault()
+      const delta = e.deltaY
+      const zoomFactor = delta > 0 ? 1.1 : 0.9
+      const { x, y } = clientToViewBox(e.clientX, e.clientY)
+      const vb = (wrap.__mermaidCurViewBox || getSvgViewBox(svg)).slice()
+      setCurVb(zoomAtPoint(vb, zoomFactor, x, y))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (!init) return
+      wrap.__mermaidCurViewBox = init.slice()
+      setSvgViewBox(svg, init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown)
+    svg.addEventListener('pointermove', onPointerMove)
+    svg.addEventListener('pointerup', onPointerUpOrCancel)
+    svg.addEventListener('pointercancel', onPointerUpOrCancel)
+    svg.addEventListener('wheel', onWheel, { passive: false })
+    svg.addEventListener('dblclick', onDblClick)
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+
+      // Clear old render (themeChange/pjax will rerun)
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      item.__mermaidGestureBound = false
+
+      const config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (true) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.15.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/assets/js/stroll.js"></script><script src="/assets/js/blindbox.js"></script><script src="/assets/js/friends.js"></script><script src="/assets/js/routing.js"></script><script src="/assets/js/fix.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/fireworks.min.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="99" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    if (typeof umami !== 'undefined' && typeof umami.track === 'function') {
+      umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+    } else {
+      console.warn('Umami Analytics: umami.track is not available')
+    }
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://statistics.090909.top/script.js', {
+      'data-website-id': 'c6e39aa4-681a-4d9a-ba89-33415a3ba7ca',
+      'data-auto-track': 'false',
+      ...option
+    }).then(() => {
+      runTrack()
+    }).catch(error => {
+      console.error('Umami Analytics: Error loading script', error)
+    })
+  }
+
+  const getData = async (isPost) => {
+    try {
+      const now = Date.now()
+      const keyUrl = isPost ? `&url=${window.location.pathname}&path=${window.location.pathname}` : ''
+      const headerList = { 'Accept': 'application/json' }
+
+      if (true) {
+        headerList['Authorization'] = `Bearer ${config.token}`
+      } else {
+        headerList['x-umami-api-key'] = config.token
+      }
+
+      const res = await fetch(`https://statistics.090909.top/api/websites/c6e39aa4-681a-4d9a-ba89-33415a3ba7ca/stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+        method: "GET",
+        headers: headerList
+      })
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`)
+      }
+
+      return await res.json()
+    } catch (error) {
+      console.error('Umami Analytics: Failed to fetch data', error)
+      throw error
+    }
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.pageType === 'post' && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          if (data && data.pageviews) {
+            pagePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else {
+            console.warn('Umami Analytics: Invalid page view data received')
+          }
+        }
+      }
+
+      if (config.site_uv || config.site_pv) {
+        const data = await getData(false)
+
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV && data && data.visitors) {
+            siteUV.textContent = typeof data.visitors.value !== 'undefined' ? data.visitors.value : data.visitors
+          } else if (siteUV) {
+            console.warn('Umami Analytics: Invalid site UV data received')
+          }
+        }
+
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV && data && data.pageviews) {
+            sitePV.textContent = typeof data.pageviews.value !== 'undefined' ? data.pageviews.value : data.pageviews
+          } else if (sitePV) {
+            console.warn('Umami Analytics: Invalid site PV data received')
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Umami Analytics: Failed to insert data', error)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+
+  loadUmamiJS()
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', insertData)
+  } else {
+    setTimeout(insertData, 100)
+  }
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.5"></script></div></div></body></html>
