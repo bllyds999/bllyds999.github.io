@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://090909.top/gallery/yuandan.html</loc>
+    
+    <lastmod>2027-01-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://090909.top/2027/01/01/%E8%AE%B0%E4%B8%80%E6%AC%A1%E8%A2%AB-DeepSeek-%E7%A6%81%E8%A8%80/</loc>
+    
+    <lastmod>2027-01-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://090909.top/2027/01/01/27-%E5%B9%B4-1-%E6%9C%88%E6%8D%A2%E5%BA%8A%E5%8D%95/</loc>
     
     <lastmod>2027-01-01</lastmod>
@@ -12,15 +30,6 @@
   
   <url>
     <loc>https://090909.top/gallery/index.html</loc>
-    
-    <lastmod>2027-01-01</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://090909.top/gallery/yuandan.html</loc>
     
     <lastmod>2027-01-01</lastmod>
     
@@ -7758,6 +7767,13 @@
   
   <url>
     <loc>https://090909.top/tags/%E7%BD%91%E8%B4%AD%E5%BA%8A%E5%8D%95/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://090909.top/tags/DeepSeek-%E7%A6%81%E8%A8%80/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
